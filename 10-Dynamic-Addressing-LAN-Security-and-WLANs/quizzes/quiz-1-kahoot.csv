@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+What are the four DHCPv4 handshake messages in chronological order?,"Discover, Offer, Request, Acknowledge","Query, Bind, Lease, Drop","ACK, Request, Offer, Discover","SYN, SYN-ACK, ACK, FIN",20,1
+Which IOS command forwards client DHCP broadcasts across a router to central server `10.10.50.5`?,ip default-gateway,ip dhcp snooping trust,switchport mode access,ip helper-address 10.10.50.5,20,4
+Which mechanism lets an IPv6 client generate its own address from a Router Advertisement without a DHCPv6 server?,NAT,ARP,SLAAC,PAgP,20,3
+How does HSRP select the Active default gateway among routers on a shared subnet?,Alphabetical name,Lowest MAC,Highest priority (highest IP breaks ties),Random timer,20,3
+What attack fills a switch's MAC address table with thousands of fake source MACs to trigger hub-like flooding?,DNS poisoning,SQL injection,CAM table overflow,Heartbleed,30,3
+"On a switch with DHCP Snooping enabled, which ports MUST be marked `ip dhcp snooping trust`?",Unused disabled ports,Every student laptop jack,Every wireless client,Only uplinks leading toward legitimate DHCP servers/routers,30,4
+Which switch defense drops forged ARP responses to stop man-in-the-middle LAN sniffing?,Dynamic ARP Inspection (DAI),PortFast,GLBP,VTP,20,1
+What are the three classic non-overlapping 20 MHz channels in the 2.4 GHz Wi-Fi band?,"36, 40, 44","1, 6, 11","3, 7, 10","1, 2, 3",20,2
+Which Wi-Fi security protocol replaces legacy PSK with SAE (`Dragonfly`) and mandates Management Frame Protection?,WEP-128,Open Hotspot,WPA3,WPA2-TKIP,20,3
+What does CAPWAP tunnel between lightweight enterprise access points and a Wireless LAN Controller?,SATA disk IO,RS-232 serial,Control/management traffic plus optional client wireless data frames,Only SNMP traps,30,3
+Why disable WPS (`Wi-Fi Protected Setup`) on every wireless access point?,8-digit WPS PIN can be brute-forced cleanly to recover the Wi-Fi passphrase,Stops WPA3,Halves channel width,Blocks IPv6,30,1
+"In Switch Port Security, which violation mode is DEFAULT and forces the interface into `err-disabled`?",permit,restrict,protect,shutdown,20,4
+"Which DHCPv6 configuration uses RA flags `A=1, O=1, M=0`?",Disabled IPv6,"Stateless DHCPv6 (host generates IP via RA, queries DNS from DHCPv6)",Stateful DHCPv6 only,Pure SLAAC only,30,2
+What wireless attack broadcasts your company's exact SSID from a rogue laptop/AP near the building entrance?,Evil Twin AP,Zone Transfer,Port Knocking,Ping of Death,20,1

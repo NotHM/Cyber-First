@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="Cyber-First 2-Year 16-Unit Curriculum Roadmap">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#131C2E"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="35%" stop-color="#06B6D4"/>
+      <stop offset="70%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="620" rx="18" fill="url(#bgGrad)"/>
+  <rect x="10" y="10" width="1100" height="600" rx="14" fill="none" stroke="url(#barGrad)" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="560" y="48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#F8FAFC">Cyber-First — 2-Year / 4-Semester Progression Roadmap (Units 01–16)</text>
+  <text x="560" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" fill="#94A3B8">80 Lessons · 48 Kahoot CSVs · 800 Mastery Exam Items · Bash + Python 3 Red-&gt;Green TDD Labs · Single-Source Books &amp; Audiobooks</text>
+  <rect x="80" y="86" width="960" height="3" rx="1.5" fill="url(#barGrad)"/>
+
+  <!-- Column 1: Vol 1 / Year 1 Sem 1 -->
+  <g transform="translate(36, 108)">
+    <rect width="246" height="476" rx="12" fill="#0E172A" stroke="#10B981" stroke-width="1.8"/>
+    <rect width="246" height="44" rx="12" fill="#064E3B"/>
+    <text x="123" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#6EE7B7">VOL 1 · YEAR 1 SEM 1 (ITS 101)</text>
+    <text x="123" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ECFDF5">ITF+, A+ &amp; Shell/Bash Basics</text>
+
+    <rect x="14" y="60" width="218" height="88" rx="8" fill="#132238" stroke="#10B981" stroke-width="1"/>
+    <text x="24" y="81" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#34D399">Unit 01 · Hardware &amp; Safety</text>
+    <text x="24" y="100" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Binary/Hex, CPU/RAM/PSU, RAID</text>
+    <text x="24" y="116" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">File Systems, ESD/OSHA/EPA</text>
+    <text x="24" y="135" font-family="ui-monospace, monospace" font-size="10" fill="#6EE7B7">ITF+ · A+ · Bash/Python TDD</text>
+
+    <rect x="14" y="162" width="218" height="88" rx="8" fill="#132238" stroke="#10B981" stroke-width="1"/>
+    <text x="24" y="183" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#34D399">Unit 02 · OS, VMs &amp; Hardening</text>
+    <text x="24" y="202" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Win/Linux/macOS/Mobile, Hypervisors</text>
+    <text x="24" y="218" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Licensing, SQLite, 7-Step Triage</text>
+    <text x="24" y="237" font-family="ui-monospace, monospace" font-size="10" fill="#6EE7B7">A+ 1101/1102 · PC Build Capstone</text>
+
+    <rect x="14" y="264" width="218" height="88" rx="8" fill="#132238" stroke="#10B981" stroke-width="1"/>
+    <text x="24" y="285" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#34D399">Unit 03 · Shell &amp; Bash Pipes</text>
+    <text x="24" y="304" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">CLI Nav, chmod/chown/SUID/Sticky</text>
+    <text x="24" y="320" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Streams, Pipes, grep/sed/awk</text>
+    <text x="24" y="339" font-family="ui-monospace, monospace" font-size="10" fill="#6EE7B7">Shell/Bash · RH124 U1-5,7</text>
+
+    <rect x="14" y="366" width="218" height="92" rx="8" fill="#132238" stroke="#10B981" stroke-width="1"/>
+    <text x="24" y="387" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#34D399">Unit 04 · Bash Scripting &amp; Regex</text>
+    <text x="24" y="406" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Vars, Arrays, if/case, Loops, Fns</text>
+    <text x="24" y="422" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">ERE Regex, set -euo pipefail, trap</text>
+    <text x="24" y="441" font-family="ui-monospace, monospace" font-size="10" fill="#6EE7B7">Shell/Bash · RH134 U1 · ITF+ Sec</text>
+  </g>
+
+  <!-- Column 2: Vol 2 / Year 1 Sem 2 -->
+  <g transform="translate(302, 108)">
+    <rect width="246" height="476" rx="12" fill="#0E172A" stroke="#06B6D4" stroke-width="1.8"/>
+    <rect width="246" height="44" rx="12" fill="#164E63"/>
+    <text x="123" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#67E8F9">VOL 2 · YEAR 1 SEM 2 (ITS 102)</text>
+    <text x="123" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ECFEFF">Linux (RHCSA) &amp; CCNA Intro</text>
+
+    <rect x="14" y="60" width="218" height="88" rx="8" fill="#132238" stroke="#06B6D4" stroke-width="1"/>
+    <text x="24" y="81" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#22D3EE">Unit 05 · Identities, SSH &amp; Daemons</text>
+    <text x="24" y="100" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Users/shadow/sudo, ps/jobs/systemd</text>
+    <text x="24" y="116" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Ed25519 SSH, nmcli, RPM/DNF</text>
+    <text x="24" y="135" font-family="ui-monospace, monospace" font-size="10" fill="#67E8F9">RHCSA RH124 · Shell SysAdmin</text>
+
+    <rect x="14" y="162" width="218" height="88" rx="8" fill="#132238" stroke="#06B6D4" stroke-width="1"/>
+    <text x="24" y="183" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#22D3EE">Unit 06 · SELinux, Logs &amp; Storage</text>
+    <text x="24" y="202" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">cron/timers, tar/rsync, journald/NTP</text>
+    <text x="24" y="218" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">SELinux MAC, firewalld, Containers</text>
+    <text x="24" y="237" font-family="ui-monospace, monospace" font-size="10" fill="#67E8F9">RHCSA RH134 (EX200) · SysAdmin</text>
+
+    <rect x="14" y="264" width="218" height="88" rx="8" fill="#132238" stroke="#06B6D4" stroke-width="1"/>
+    <text x="24" y="285" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#22D3EE">Unit 07 · OSI, Physical &amp; L2</text>
+    <text x="24" y="304" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">OSI 7 vs TCP/IP 4, Topologies</text>
+    <text x="24" y="320" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">UTP/Fiber, Ethernet CAM, ARP/ND</text>
+    <text x="24" y="339" font-family="ui-monospace, monospace" font-size="10" fill="#67E8F9">CCNA ITN U1-7,9 · Net Fundamentals</text>
+
+    <rect x="14" y="366" width="218" height="92" rx="8" fill="#132238" stroke="#06B6D4" stroke-width="1"/>
+    <text x="24" y="387" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#22D3EE">Unit 08 · IPv4/IPv6, VLSM &amp; Ports</text>
+    <text x="24" y="406" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">CIDR/VLSM Subnetting, IPv6 SLAAC</text>
+    <text x="24" y="422" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">TCP/UDP, DNS/DHCP/ICMP, NAS/SAN</text>
+    <text x="24" y="441" font-family="ui-monospace, monospace" font-size="10" fill="#67E8F9">CCNA ITN U8,10-17 · 200-301</text>
+  </g>
+
+  <!-- Column 3: Vol 3 / Year 2 Sem 1 -->
+  <g transform="translate(568, 108)">
+    <rect width="246" height="476" rx="12" fill="#0E172A" stroke="#6366F1" stroke-width="1.8"/>
+    <rect width="246" height="44" rx="12" fill="#312E81"/>
+    <text x="123" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#A5B4FC">VOL 3 · YEAR 2 SEM 1 (ITS 202A)</text>
+    <text x="123" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#EEF2FF">Cisco Switching, Routing &amp; ENSA</text>
+
+    <rect x="14" y="60" width="218" height="88" rx="8" fill="#132238" stroke="#6366F1" stroke-width="1"/>
+    <text x="24" y="81" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#818CF8">Unit 09 · VLANs, STP &amp; L2/L3</text>
+    <text x="24" y="100" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">802.1Q Trunks, Inter-VLAN Routing</text>
+    <text x="24" y="116" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">STP Root Election, LACP EtherChannel</text>
+    <text x="24" y="135" font-family="ui-monospace, monospace" font-size="10" fill="#A5B4FC">CCNA SRWE U1-6 · 200-301</text>
+
+    <rect x="14" y="162" width="218" height="88" rx="8" fill="#132238" stroke="#6366F1" stroke-width="1"/>
+    <text x="24" y="183" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#818CF8">Unit 10 · LAN/WLAN Security</text>
+    <text x="24" y="202" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">DHCPv4/v6, FHRP, Port-Sec/DAI</text>
+    <text x="24" y="218" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">WPA3-SAE, EAP/PEAP, Evil Twin</text>
+    <text x="24" y="237" font-family="ui-monospace, monospace" font-size="10" fill="#A5B4FC">CCNA SRWE U7-13 · Wireless Sec</text>
+
+    <rect x="14" y="264" width="218" height="88" rx="8" fill="#132238" stroke="#6366F1" stroke-width="1"/>
+    <text x="24" y="285" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#818CF8">Unit 11 · Static &amp; OSPFv2 Routing</text>
+    <text x="24" y="304" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Longest-Prefix, AD, Static Failover</text>
+    <text x="24" y="320" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">Single-Area OSPFv2, Dijkstra SPF</text>
+    <text x="24" y="339" font-family="ui-monospace, monospace" font-size="10" fill="#A5B4FC">CCNA SRWE U14-16 + ENSA U1-2</text>
+
+    <rect x="14" y="366" width="218" height="92" rx="8" fill="#132238" stroke="#6366F1" stroke-width="1"/>
+    <text x="24" y="387" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#818CF8">Unit 12 · ACLs, NAT, VPN &amp; API</text>
+    <text x="24" y="406" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">DMZ, Ordered ACLs, NAT/PAT, IPsec</text>
+    <text x="24" y="422" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">QoS, SNMPv3, NetFlow, REST SDN</text>
+    <text x="24" y="441" font-family="ui-monospace, monospace" font-size="10" fill="#A5B4FC">CCNA ENSA U3-14 · Perimeter Ops</text>
+  </g>
+
+  <!-- Column 4: Vol 4 / Year 2 Sem 2 -->
+  <g transform="translate(834, 108)">
+    <rect width="250" height="476" rx="12" fill="#0E172A" stroke="#F59E0B" stroke-width="1.8"/>
+    <rect width="250" height="44" rx="12" fill="#78350F"/>
+    <text x="125" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FCD34D">VOL 4 · YEAR 2 SEM 2 (ITS 202B)</text>
+    <text x="125" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#FFFBEB">Security+, Ethical Hacking &amp; Capstone</text>
+
+    <rect x="14" y="60" width="222" height="88" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="1"/>
+    <text x="24" y="81" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FBBF24">Unit 13 · IAM, Zero Trust &amp; PKI</text>
+    <text x="24" y="100" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">CIA, OSINT, Social Eng, Kerberos/SSO</text>
+    <text x="24" y="116" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">AES-GCM, Salting/PBKDF2, PKI/TLS</text>
+    <text x="24" y="135" font-family="ui-monospace, monospace" font-size="10" fill="#FCD34D">Security+ U1-2,4,6-7 · Roadmap</text>
+
+    <rect x="14" y="162" width="222" height="88" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="1"/>
+    <text x="24" y="183" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FBBF24">Unit 14 · SecOps, Cloud &amp; DFIR</text>
+    <text x="24" y="202" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">EDR/DLP/NGFW, OWASP Top 10, AWS/S3</text>
+    <text x="24" y="218" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">SIEM/SOAR, ATT&amp;CK, PICERL, RPO/RTO</text>
+    <text x="24" y="237" font-family="ui-monospace, monospace" font-size="10" fill="#FCD34D">Security+ U3,5,8-12 · Forensics</text>
+
+    <rect x="14" y="264" width="222" height="88" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="1"/>
+    <text x="24" y="285" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FBBF24">Unit 15 · Ethical Hacking &amp; Pentest</text>
+    <text x="24" y="304" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">RoE, Kill Chain, CVSS, nmap/dig</text>
+    <text x="24" y="320" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">GTFOBins/LOLBAS, Web/IoT/OT Sec</text>
+    <text x="24" y="339" font-family="ui-monospace, monospace" font-size="10" fill="#FCD34D">EC-Council EHE 112-52 · NICE KSAs</text>
+
+    <rect x="14" y="366" width="222" height="92" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="1"/>
+    <text x="24" y="387" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FBBF24">Unit 16 · GRC &amp; 2-Yr Capstone</text>
+    <text x="24" y="406" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">SLE/ALE Risk, NIST CSF/RMF/ISO</text>
+    <text x="24" y="422" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">GDPR/HIPAA/PCI/SOX, CTFs &amp; Demo</text>
+    <text x="24" y="441" font-family="ui-monospace, monospace" font-size="10" fill="#FCD34D">Security+ U13-14 · Full Portfolio</text>
+  </g>
+</svg>

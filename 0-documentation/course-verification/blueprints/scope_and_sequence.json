@@ -1,0 +1,38 @@
+{
+  "subject": "scope-and-sequence",
+  "title": "2-Year CTE Scope & Sequence (26-27ITSecuritySS.pdf: ITF+, A+, RH124/RH134, CCNA, Sec+, EHE, ADE)",
+  "concepts": [
+    { "code": "ITF-U1..2", "external_standard": "CompTIA ITF+ Data, Binary/Hex & SW/DB Basics", "unit_hint": "01, 02", "pattern": "(?:binary|hexadecimal|ASCII|relational database|EULA)" },
+    { "code": "ITF-U3", "external_standard": "CompTIA ITF+ Hardware, RAM & Storage", "unit_hint": "01", "pattern": "(?:motherboard|CPU|DDR4|DDR5|UEFI|NVMe)" },
+    { "code": "APLUS-PWR", "external_standard": "A+ Power Sizing, RAID, File Systems & ESD/OSHA", "unit_hint": "01", "pattern": "(?:RAID 1|RAID 5|RAID 10|ESD wrist strap|NTFS|ext4|XFS)" },
+    { "code": "APLUS-OS-VM", "external_standard": "A+ OS Basics, Type 1/2 Hypervisors & Cloud Models", "unit_hint": "02", "pattern": "(?:Type 1|hypervisor|IaaS|PaaS|SaaS|BitLocker|snapshot)" },
+    { "code": "RH124-IAM", "external_standard": "RH124 Users, Groups, /etc/shadow, visudo & systemd", "unit_hint": "05", "pattern": "(?:/etc/shadow|visudo|usermod -aG|systemctl|SIGTERM|SIGKILL)" },
+    { "code": "RH124-SSH", "external_standard": "RH124 OpenSSH Hardening, nmcli & DNF/RPM", "unit_hint": "05", "pattern": "(?:PermitRootLogin|Ed25519|nmcli|dnf|rpm -V)" },
+    { "code": "RH134-SEC", "external_standard": "RH134 Cron/Timers, Journald/NTP, SELinux, firewalld & Podman", "unit_hint": "06", "pattern": "(?:SELinux|restorecon|firewall-cmd|journald|chrony|Podman)" },
+    { "code": "CCNA-ITN", "external_standard": "CCNA ITN OSI/TCP-IP, Fiber, Ethernet CAM, ARP, CIDR/VLSM & IPv6", "unit_hint": "07, 08", "pattern": "(?:OSI|CAM table|ARP|VLSM|CIDR|IPv6|SLAAC|ICMP)" },
+    { "code": "CCNA-SRWE-L2", "external_standard": "CCNA SRWE 802.1Q VLANs, ROAS/SVI, STP Root & LACP EtherChannel", "unit_hint": "09", "pattern": "(?:802\\.1Q|Native VLAN|Router-on-a-Stick|Root Bridge|BPDU Guard|LACP)" },
+    { "code": "CCNA-SRWE-EDGE", "external_standard": "CCNA SRWE DHCP, HSRP, Port Security, DAI & WPA3-SAE", "unit_hint": "10", "pattern": "(?:DORA|ip helper-address|HSRP|Port Security|DHCP Snooping|Dynamic ARP Inspection|WPA3-SAE)" },
+    { "code": "CCNA-ENSA-RTE", "external_standard": "CCNA ENSA Longest Prefix, Floating Static & Single-Area OSPFv2", "unit_hint": "11", "pattern": "(?:Longest Prefix Match|Administrative Distance|Floating Static|OSPF|Dijkstra|passive-interface)" },
+    { "code": "CCNA-ENSA-EDGE", "external_standard": "CCNA ENSA Extended ACLs, NAT/PAT, IPsec, QoS, SNMPv3 & REST SDN", "unit_hint": "12", "pattern": "(?:Extended ACL|PAT|IPsec|ESP|DSCP|SNMPv3|authPriv|SDN)" },
+    { "code": "SECPLUS-ARCH", "external_standard": "Security+ CIA, AAA, Kerberos/SAML/OIDC, Zero Trust & PKI", "unit_hint": "13", "pattern": "(?:Confidentiality|TACACS\\+|Kerberos|Zero Trust|PBKDF2|X\\.509|OCSP|Perfect Forward Secrecy)" },
+    { "code": "SECPLUS-OPS", "external_standard": "Security+ Defense in Depth, OWASP, Cloud S3, SIEM, PICERL & DRP", "unit_hint": "14", "pattern": "(?:Parameterized Queries|html\\.escape|Path Traversal|SIEM|MITRE ATT&CK|PICERL|Order of Volatility|RPO|RTO)" },
+    { "code": "EHE-PENTEST", "external_standard": "EC-Council EHE RoE, CVSS, Recon, LOLBAS/GTFOBins & IoT/OT Purdue", "unit_hint": "15", "pattern": "(?:Rules of Engagement|CVSS|Passive OSINT|LOLBAS|GTFOBins|Purdue Model|False Negative)" },
+    { "code": "GRC-CAPSTONE", "external_standard": "Security+ Risk SLE/ALE, NIST CSF 2.0/RMF, ISO 27001 & Privacy Compliance", "unit_hint": "16", "pattern": "(?:SLE|ALE|NIST CSF|ISO/IEC 27001|PCI-DSS|HIPAA|GDPR|FERPA|SOX|SBOM)" }
+  ],
+  "terms": [
+    { "term": "ESD & Power Headroom", "pattern": "(?:ESD|PSU)" },
+    { "term": "Type 1 Hypervisor", "pattern": "Type[- ]1" },
+    { "term": "Ed25519 SSH Hardening", "pattern": "PermitRootLogin" },
+    { "term": "SELinux Mandatory Access Control", "pattern": "SELinux" },
+    { "term": "VLSM Subnetting", "pattern": "VLSM" },
+    { "term": "IEEE 802.1Q VLAN Trunk", "pattern": "802\\.1Q" },
+    { "term": "Dynamic ARP Inspection (DAI)", "pattern": "Dynamic ARP Inspection" },
+    { "term": "Single-Area OSPFv2", "pattern": "OSPF" },
+    { "term": "SNMPv3 authPriv", "pattern": "authPriv" },
+    { "term": "Zero Trust Architecture", "pattern": "Zero Trust" },
+    { "term": "PICERL Incident Response", "pattern": "PICERL" },
+    { "term": "Rules of Engagement (RoE)", "pattern": "Rules of Engagement" },
+    { "term": "Quantitative Risk ALE", "pattern": "\\bALE\\b" },
+    { "term": "NIST CSF 2.0", "pattern": "NIST CSF" }
+  ]
+}

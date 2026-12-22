@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Convert `-rwsr-xr-x` to 4-digit octal.,2755,0755,1755,4755,60,4
+Convert `drwxrws---` to 4-digit octal.,1770,4770,0770,2770,60,4
+File `notes.txt` is owned by `alice:devs` with mode `0040`. Can `alice` read it?,No: owner bits 000 deny alice immediately,Only on macOS,Yes via group devs,Yes via other,60,1
+Compute default created file permissions when `umask` is `027`.,600,640,664,750,60,2
+Normalize path `/var/log/nginx/../audit/./auth.log`.,/var/log/audit/auth.log,/var/audit/auth.log,/var/log/nginx/audit/auth.log,/audit/auth.log,60,1
+Why does `cmd 2>&1 > out.txt` still print errors on the terminal?,2>&1 copies original terminal stdout BEFORE stdout points to out.txt,out.txt is read-only,stdout is closed,stderr cannot redirect,60,1
+What does `audit_directory_tree` flag on `/usr/local/bin/vim` with mode `4755`?,Safe standard config,World-writable,Unexpected SUID privilege-escalation risk,Sticky dir,60,3
+Compare `diff <(sort a.txt) <(sort b.txt)` vs creating temp files.,Deletes both files,Fails in Bash,Process substitution feeds sorted streams via FDs cleanly,Runs sequentially on disk,60,3
+Which command cleans `/var/log` logs using `grep AUTH_FAIL | awk '{print $3}' | sort | uniq -c | sort -nr`?,Counts top failing field-3 items descending,Sorts alphabetically ascending,Prints passing lines only,Deletes all log entries,60,1
+Why does `ls -l` show capital `S` (`rwS`) on `-rwSr-xr-x`?,Encrypted file,Symlink broken,setuid bit set WITHOUT underlying user execute (x) bit,Sticky bit active,60,3
+An analyst runs `chmod 0777 api.key` to fix a permission error. Critique and remediate.,Set `chmod 4777`,Leave 0777,Exposes private key to every local user; restrict to `chmod 0600`,Move to `/tmp`,90,3
+Justify setting `chmod 1777` rather than `chmod 0777` on a shared dropbox directory.,"All share drops, yet only file owners can delete their own files",Hides filenames,Makes files SUID root,Disables all writes,90,1
+Why should a hard link NEVER be used to link a file on `/boot` to `/home`?,Hard links slow SATA,Hard links delete permissions,Hard links cannot span distinct mounted filesystems,Only root can read hard links,60,3
+Design a single pipeline finding all `.conf` files in `/etc` without stderr Permission Denied noise.,find /etc -name '*.conf' 2>/dev/null | sort,ls /etc | rm,chmod 777 /etc,cat /etc/*.conf 1>/dev/null,90,1

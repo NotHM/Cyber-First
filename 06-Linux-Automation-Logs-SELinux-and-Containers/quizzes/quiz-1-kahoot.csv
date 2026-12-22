@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which command repairs SELinux file labels recursively to policy defaults?,iptables -F,setenforce 0,chmod -R 755,restorecon -Rv,20,4
+Where are persistent `systemd-journald` binary logs stored across reboots?,/tmp/journal,/var/log/journal,/proc/journal,/etc/journal,20,2
+Which daemon keeps Linux server clocks synchronized via NTP?,httpd,sshd,cupsd,chronyd,20,4
+Which `tar` flag compresses/decompresses archives using gzip?,-J,-z,-j,-t,20,2
+What does `firewall-cmd --reload` do after adding a `--permanent` port?,Applies saved permanent configuration into active runtime rules,Erases all rules,Reboots host,Disables SELinux,30,1
+Which command tests `/etc/fstab` entries immediately without rebooting?,blkid,lsblk,fsck -y,mount -a,30,4
+Which tool schedules a ONE-TIME shell command at a future timestamp?,cron,at,tar,nice,20,2
+"In `15 2 * * 1-5`, which field holds `1-5` (Mon-Fri)?",Hour,Day of Month,Day of Week,Minute,20,3
+Why run Podman containers rootless instead of as UID 0?,Skips storage,Container escapes land in unprivileged user namespace instead of host root,Runs faster only,Disables TCP,30,2
+Which SELinux mode logs AVC policy denials WITHOUT blocking operations?,Enforcing,Disabled,Targeted,Permissive,20,4
+What happens to volatile `/run/log/journal` logs when a server restarts?,Copied to /etc,Uploaded to cloud,Cleared completely from RAM,Encrypted by swap,30,3
+Which command transfers only changed file blocks incrementally over SSH?,chmod,rsync -avz,tar -cf,cp,30,2
+Which file defines unattended automated RHEL installation partitions and packages?,sshd_config,Kickstart (`ks.cfg`),fstab,crontab,20,2
+What is the purpose of `tuned-adm` on RHEL servers?,Edits cron,Scans ports,Applies holistic kernel/CPU/I/O performance tuning profiles,Monitors Wi-Fi,20,3

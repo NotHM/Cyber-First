@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Two switches connect over `Gi0/1` with `channel-group 1 mode passive` on BOTH ends. Outcome?,VLAN 10 deletes,LACP forms at 2Gbps,Bundle stays down because neither switch sends LACP PDUs,STP turns off,60,3
+"SW1 (prio 4096, MAC `00aa...`) vs SW2 (prio 24576, MAC `0000...`). `elect_stp_root_bridge` picks?",SW1 (lowest priority 4096),SW2 (lowest MAC),Tie broken by IP,ValueError,60,1
+"`audit_trunk_native_vlans` on SW-A `{native:99, [10,20,99]}` vs SW-B `{native:1, [10,20,99]}` gives?",healthy=True,vlan_mismatch_a=[99],SyntaxError,"healthy=False, native_match=False",60,4
+Which subinterface command assigns VLAN 20 and native trunk behavior properly on a Cisco router?,switchport access vlan 20,encapsulation dot1q 20,ip helper-address,encapsulation dot1q 20 native,60,2
+ROAS subinterfaces stay down despite clean subinterface configs; parent `Gi0/0` is admin down. Fix?,Replace switch,Lower STP cost,Add static MAC,Run `no shutdown` on parent physical interface `Gi0/0`,60,4
+"Check `{1000,full,[10,20],passive}` + `{1000,full,[10,20],passive}` in `check_etherchannel_compatibility`.",BOTH_PASSIVE_NO_NEGOTIATION,STATIC_ON_LACP_CONFLICT,bundle_up=True,SPEED_MISMATCH,60,1
+"An access switch sends `Po1` traffic, and one member link has `duplex=half` while another has `duplex=full`. Impact?",Works normally,Halves VLAN ID,Member mismatch blocks EtherChannel bundling (`DUPLEX_MISMATCH`),Enables OSPF,60,3
+Which command checks `err-disabled` port state after BPDU Guard trips on an edge switch port?,show interfaces status / show log,ping 127.0.0.1,cat /etc/hosts,arp -a,60,1
+Which Layer 3 switch port config creates a dedicated routed link to a firewall without creating a VLAN?,no switchport + ip address <ip> <mask>,switchport mode trunk,spanning-tree portfast,channel-group 1,60,1
+Frame carries double 802.1Q tags `[VLAN 1][VLAN 50]` on a VLAN 1 access port. Best defense?,Set MTU 9000,Disable STP,Move trunk Native VLAN from 1 to unused VLAN 999 with explicit tags,Delete VLAN 50,60,3
+"If 4 switches tie at default priority `32768`, why is letting MAC address decide Root dangerous?",Routers crash,Oldest 100Mbps edge switch has lowest MAC and pulls all campus traffic,Fastest switch wins,LACP disables,90,2
+Why replace Router-on-a-Stick with L3 Switch SVIs between high-traffic server VLANs?,L3 SVIs route at multi-Gbps ASIC speed without single-link hairpin,Both use software CPU,ROAS is faster,SVIs disable ACLs,90,1
+Why does mixing `mode on` on SW-A with `mode active` on SW-B fail (`STATIC_ON_LACP_CONFLICT`)?,Mode on uses 10Mbps,Duplicate MAC,"`mode on` sends no LACP PDUs, stalling the `active` peer cleanly",Active blocks IPv6,60,3
+Recommend the complete access-port hardening template for workstation jack `Fa0/5` in Finance VLAN 30.,"switchport mode trunk, native vlan 1",no switchport,"mode access, access vlan 30, nonegotiate, portfast, bpduguard enable",channel-group 1 mode passive,90,3

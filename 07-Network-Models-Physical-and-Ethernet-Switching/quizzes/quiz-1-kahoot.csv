@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which OSI layer wraps packets into Ethernet Frames with MAC addresses?,Layer 4 Transport,Layer 1 Physical,Layer 3 Network,Layer 2 Data Link,20,4
+What is the PDU name at OSI Layer 3 (Network)?,Packet,Bits,Frame,Segment,20,1
+How many bits are in an IEEE 802.3 Ethernet MAC address?,128 bits,64 bits,32 bits,48 bits,20,4
+What is the maximum standard cable length for Cat6/Cat6a UTP copper?,10 km,100 m,50 m,550 m,20,2
+Which fiber type uses precision lasers for multi-kilometer WAN backbones?,Single-Mode Fiber,Coax RG-6,Multi-Mode Fiber,Cat5e UTP,20,1
+How does an Ethernet switch learn which port a host sits on?,Inspects Source MAC of incoming frames,Reads DNS,Pings all ports,Inspects Destination IP,30,1
+What does a switch do with a frame addressed to `FF:FF:FF:FF:FF:FF`?,Routes to ISP,Drops it,Floods out all ports in the VLAN except incoming port,Sends only to Gi0/1,30,3
+Which protocol resolves a known IPv4 address to an unknown local MAC address?,DHCP,DNS,SSH,ARP,20,4
+Which IOS command stores the privileged EXEC password using strong hashing?,enable password,enable secret,line vty 0 4,banner motd,20,2
+How does IPv6 Neighbor Discovery eliminate IPv4 ARP broadcast storms?,Uses ICMPv6 multicast groups instead of all-host broadcasts,Disables switches,Runs over TCP,Uses MAC 00:00:00,30,1
+Which data-center topology gives every leaf switch equal hops to every spine switch?,Spine-Leaf (Clos),Daisy Chain,Token Ring,Bus,20,1
+What separates two Ethernet broadcast domains by default?,Router (Layer 3 boundary),Repeater,Hub,Switch (single VLAN),30,1
+Which Ethernet switching method validates the entire FCS checksum before forwarding?,Cut-Through,Fast-Forward,Flood-Only,Store-and-Forward,30,4
+What do the first 24 bits of a MAC address (`AA:BB:CC`) represent?,TCP port,Vendor OUI,VLAN tag,Subnet mask,20,2

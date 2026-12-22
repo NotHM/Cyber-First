@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which three properties form the classic information security CIA Triad?,"Compute, Input, Output","Control, Internet, Access","Confidentiality, Integrity, Availability","Compliance, Audit, Identity",20,3
+What does Non-Repudiation guarantee in digital communications?,Compressed storage,Anonymous browsing,Sender cannot falsely deny sending a digitally signed message,Faster download speed,20,3
+"Which protocol separates Authentication, Authorization, and Accounting while encrypting full packets over TCP 49?",SNMPv1,TACACS+,LDAPv2,RADIUS,20,2
+What core motto defines Zero Trust Architecture?,Disable encryption,"Never trust, always verify explicitly per request",Trust internal LAN always,Allow passwordless VPN,20,2
+Which password hashing method defeats rainbow tables and slows GPU cracking?,Plain Base64,Unsalted MD5,Unique per-user random salt + Argon2id or high-iteration PBKDF2,Single SHA-1 pass,30,3
+Which TLS feature ensures stolen long-term server private keys CANNOT decrypt archived past traffic?,ECB mode,MD5 certificates,Perfect Forward Secrecy (ECDHE),Pre-shared static keys,30,3
+What security risk do `Security Key / FIDO2` tokens defeat better than SMS 6-digit codes?,Power failure,Screen scratches,Real-time attacker-in-the-middle phishing sites and SIM swaps,Battery drain,30,3
+Which X.509 mechanism allows a web server to deliver fresh CA revocation status inside the TLS handshake?,HTTP Basic,OCSP Stapling,CRL file only,Plain DNS,20,2
+"In Kerberos, what component issues initial Ticket Granting Tickets (`TGT`) after user authentication?",DNS Root,RADIUS Switch,BGP Router,Key Distribution Center / AS (KDC),20,4
+"Which physical control interlocks two doors so only one opens at a time, blocking unauthorized tailgating?",CCTV only,Emergency exit,Mantrap (access control vestibule),Speed bump,20,3
+How does `DNSSEC` differ from `DNS-over-HTTPS (DoH)`?,DNSSEC hides queries,Both do identical checks,DNSSEC signs records (`Integrity`); DoH encrypts query (`Privacy`),DoH replaces certificates,30,3
+Which cryptographic key signs a software update so millions of users verify authenticity cleanly?,Symmetric AES key shared publicly,MAC Address,Vendor's Private Key (users verify with Vendor Public Key),User's Password,30,3
+What does OIDC (`OpenID Connect`) add cleanly on top of `OAuth 2.0`?,Disk RAID mirroring,Standardized JSON/JWT Authentication Identity Layer (`ID Token`),Physical door badges,Network VLAN tags,20,2
+Why keep Root Certificate Authorities (`Root CA`) powered OFF in offline vaults?,Protects the enterprise PKI root of trust from catastrophic breach,Saves electricity,Improves DNS latency,Avoids HTTPS fees,30,1

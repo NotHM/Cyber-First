@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Where are Standard IPv4 ACLs (filtering Source IP ONLY) typically placed?,Only on Wi-Fi APs,Closest to the source,Closest to the destination,Inside CAM tables,20,3
+What invisible line resides at the very bottom of every Cisco ACL?,permit ip any any,deny ip any any (implicit deny),nat overload,clear counters,20,2
+Why place Extended ACLs as close to the packet SOURCE as possible?,Source routers lack RAM,Drops unwanted flows right at entry saving WAN and CPU bandwidth,Destination lacks IPs,Extended ACLs lack port filters,30,2
+Which NAT variant lets 200 internal RFC1918 clients share ONE public IPv4 address using unique TCP/UDP ports?,Loopback NAT,Broadcast NAT,PAT (NAT Overload),Static 1:1 NAT,20,3
+"Which IPsec protocol encrypts payload confidentiality (`IP Protocol 50`), unlike AH (`Protocol 51`)?",CDP,ICMP,GRE,ESP (Encapsulating Security Payload),20,4
+Which SNMPv3 security level provides BOTH authentication AND AES encryption?,authPriv,authNoPriv,community public,noAuthNoPriv,20,1
+What does SDN move out of individual router CPUs into a centralized software controller?,Patch panels,Power supplies,The Control Plane,Physical RJ-45 jacks,20,3
+Which QoS action drops excess bursts immediately instead of queueing/delaying them cleanly?,Shaping,Policing,DSCP Trust,LLQ VoIP,30,2
+"Which protocol synchronizes exact log timestamps across routers, firewalls, and SIEM servers?",NTP (UDP 123),SNMP,FTP,LLDP,20,1
+Which REST HTTP method retrieves current VLAN/interface state from an SDN controller without modifying config?,POST,DELETE,GET,PATCH,20,3
+Why disable `CDP` and `LLDP` on ISP-facing untrusted router interfaces?,Stops IPv4 routing,Halves Mbps,"CDP/LLDP broadcast OS version, device model & mgmt IP to neighbors!",Breaks SSH,30,3
+"In NAT terminology, what is the `Inside Global` address?",Switch loopback,ISP DNS IP,Private laptop IP `192.168.1.5`,Public routable IP representing the internal host on the internet,20,4
+Which IPsec mode wraps encrypted packets inside a brand-new public IP header for gateway-to-gateway branch VPNs?,Transport mode,Promiscuous mode,Monitor mode,Tunnel mode,30,4
+"In Syslog severity levels (`0–7`), which numeric level indicates the MOST critical emergency?",3 (Error),6 (Info),0 (Emergency),7 (Debug),20,3

@@ -1,0 +1,24 @@
+{
+  "subject": "roadmap-cyber-security",
+  "title": "roadmap.sh Cyber Security Complete Knowledge Crosswalk (cyber-security.pdf)",
+  "concepts": [
+    { "code": "CYB-FOUND", "external_standard": "Fundamental IT, Binary/Hex, Hardware, OS & Virtualization Isolation", "unit_hint": "01, 02", "pattern": "(?:binary|hex|UEFI|RAID|hypervisor|virtual machine)" },
+    { "code": "CYB-NET", "external_standard": "Networking Models, Subnetting, Ethernet, Routing, ACLs, NAT & DNS/TLS Ports", "unit_hint": "07–12", "pattern": "(?:VLSM|subnet|Ethernet|ARP|OSPF|ACL|NAT|IPsec|WPA3)" },
+    { "code": "CYB-IAM", "external_standard": "Authentication/Authorization (Kerberos, RADIUS, TACACS+, SAML, OIDC, Zero Trust)", "unit_hint": "13", "pattern": "(?:Kerberos|RADIUS|TACACS\\+|SAML|OIDC|FIDO2|Zero Trust|RBAC)" },
+    { "code": "CYB-CRYPTO", "external_standard": "Cryptography, Salted Slow KDFs, Constant-Time HMAC, PKI & DNSSEC", "unit_hint": "13", "pattern": "(?:AES-256-GCM|PBKDF2|Argon2|compare_digest|X\\.509|OCSP|DNSSEC)" },
+    { "code": "CYB-SECOPS", "external_standard": "Defense Controls (EDR, DLP, WAF, NGFW, SIEM, SOAR, ATT&CK, Kill Chain)", "unit_hint": "14", "pattern": "(?:EDR|DLP|WAF|SIEM|SOAR|MITRE ATT&CK|Kill Chain|Z-score)" },
+    { "code": "CYB-IR", "external_standard": "PICERL Incident Response, Forensics Volatility, Chain of Custody & DRP", "unit_hint": "14", "pattern": "(?:PICERL|Order of Volatility|Write Blocker|Chain of Custody|SHA-256|RPO|RTO)" },
+    { "code": "CYB-OFF", "external_standard": "Ethical Hacking RoE, CVSS, OSINT, LOLBAS/GTFOBins & Web/OT Defenses", "unit_hint": "15", "pattern": "(?:Rules of Engagement|CVSS|OSINT|LOLBAS|GTFOBins|SUID|Purdue)" },
+    { "code": "CYB-CLOUD-GRC", "external_standard": "Cloud Shared Responsibility, Risk Math (SLE/ALE), NIST/ISO & Privacy Laws", "unit_hint": "16", "pattern": "(?:Shared Responsibility|S3|SLE|ALE|NIST CSF|ISO/IEC 27001|GDPR|HIPAA|PCI-DSS)" }
+  ],
+  "terms": [
+    { "term": "Zero Trust Policy Decision", "pattern": "Zero Trust" },
+    { "term": "Salted PBKDF2 / Argon2 KDF", "pattern": "PBKDF2|Argon2" },
+    { "term": "MITRE ATT&CK Tactics", "pattern": "ATT&CK" },
+    { "term": "Chain of Custody & SHA-256", "pattern": "Chain of Custody" },
+    { "term": "GTFOBins & LOLBAS Defense", "pattern": "GTFOBins|LOLBAS" },
+    { "term": "CVSS Severity Triage", "pattern": "CVSS" },
+    { "term": "Cloud Shared Responsibility", "pattern": "Shared Responsibility" },
+    { "term": "GDPR / HIPAA / PCI-DSS", "pattern": "GDPR|HIPAA|PCI-DSS" }
+  ]
+}

@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+How many bits are in an IPv4 address?,128,16,48,32,20,4
+What dotted-decimal mask corresponds to `/24`?,255.255.0.0,255.255.255.128,255.0.0.0,255.255.255.0,20,4
+Which IPv4 address tests the local host's TCP/IP stack internally (`localhost`)?,10.0.0.1,192.168.1.1,169.254.1.1,127.0.0.1,20,4
+Which well-known port does SSH use?,22,80,21,25,20,1
+Which well-known port does unencrypted HTTP use?,443,53,80,22,20,3
+Which ports do DHCP servers/clients use (`UDP`)?,20/21,137/138,161/162,67/68,20,4
+Which well-known port does NTP time sync use (`UDP`)?,123,53,443,161,20,1
+Which TCP flags appear in the 3-way handshake?,"WHOIS, DIG, ARP","FIN, RST, PSH","GET, POST, PUT","SYN, SYN-ACK, ACK",20,4
+Which registered port does RDP (Remote Desktop Protocol) use?,3306,5432,3389,22,20,3
+Which protocol tests reachability using Echo Request/Reply?,ARP,ICMP,SMTP,TCP,20,2
+Why do RFC 1918 private addresses need NAT to reach public web servers?,Private IPs are 48 bits,"Private `10/8`, `172.16/12`, `192.168/16` never route on ISPs",ISPs block DNS,NAT encrypts payloads,30,2
+Contrast TCP flow control (sliding window) with UDP.,TCP skips checksums,Identical,UDP guarantees delivery,TCP throttles via flow-control window; UDP sends without feedback,30,4
+Why does a DHCP client temporarily configure `169.254.x.x` (`APIPA`)?,Allows limited local link communication when no DHCP server responds,Indicates static DNS,Grants public internet,Signals hardware fire,30,1
+Explain why IPv6 eliminates mandatory NAT for address conservation.,"128-bit space gives ~3.4e38 addresses, ending public scarcity",IPv6 compresses to 16 bits,NAT is banned by HTTP,IPv6 lacks routers,30,1
+Contrast `SLAAC` and stateful `DHCPv6`.,SLAAC runs only on IPv4,SLAAC self-configures from RAs; stateful DHCPv6 tracks leases,DHCPv6 uses ARP,Identical,30,2
+Why are `Ephemeral / Dynamic Ports` (`49152–65535`) allocated per client tab?,Firewalls require 49152,Allows one PC many concurrent connections to the same IP:443,Servers listen on 65000 only,DNS requires them,30,2
+Contrast `NAS` and `SAN` protocols.,Identical,SAN cannot mount disks,NAS requires Fibre Channel,NAS serves SMB/NFS file shares; SAN serves iSCSI/FC block disks,30,4
+Why does DNS run primarily over UDP port 53 yet switch to TCP port 53 for large payloads?,TCP is unencrypted,Short lookups fit in UDP 53; zone transfers/DNSSEC fall back to TCP,UDP cannot use port 53,DNS uses port 80,30,2
+Explain `Default Gateway` in host IP configuration.,Broadcast address,Switch MAC,Local DNS server,Local router gateway IP where hosts send off-subnet packets,30,4
+Why do routers strip and rebuild Layer 2 Ethernet MAC headers at every hop while keeping Layer 3 IP src/dst intact?,Routers drop IPs,MACs route globally,MACs change per Layer 2 hop; IPs stay end-to-end source/dest,IP changes at every switch,30,3
+Compute dotted subnet mask for `/27`.,255.255.255.192,255.255.255.240,255.255.255.224,255.255.255.248,60,3
+Compute usable host count for `/25`.,254,62,126,30,60,3
+"Given `10.10.5.77/28`, compute Network ID and Broadcast.",.72 and .87,.0 and .255,.64 and .79,.64 and .95,60,3
+What wildcard mask matches `255.255.252.0` (`/22`)?,0.0.1.255,0.0.7.255,0.0.3.255,0.0.0.255,60,3
+Which subnet prefix satisfies a department needing `55` usable host IPs with minimal waste?,/27 (30),/25 (126),/24 (254),/26 (62),60,4
+Expand compressed IPv6 `2001:db8:1::a:1` into all 8 full 4-digit hextets.,2001:0db8:0001:0000:0000:0000:000a:0001,2001:db8:1:0:0:a:1,2001:0db8:0001:0000:000a:0001,2001:0db8::0001:000a:0001,60,1
+Classify `172.24.10.5` using `classify_ipv4_scope`.,APIPA,PUBLIC,RFC1918_PRIVATE,LOOPBACK,60,3
+Classify port `3306` (MySQL) via `classify_iana_port`.,REGISTERED,DYNAMIC,EPHEMERAL,WELL_KNOWN,60,1
+What does `compute_ipv4_subnet('10.0.0.1/31')['usable_hosts']` return?,2,1,4,0,60,1
+Which command inspects open listening TCP/UDP sockets and PIDs on modern Linux?,ss -tulpn,chmod 644,tar -tzf,ls -la,60,1
+A host has IP `192.168.10.20/24` and default gateway `192.168.20.1`. What breaks?,Loopback fails,Local `.25` pings fail,Gateway sits outside host subnet mask so off-LAN packets fail!,Switch melts,60,3
+Two VLANs are assigned `10.1.0.0/24` and `10.1.0.128/25`. Why does the router reject the config?,Masks too small,Subnets overlap (`10.1.0.128/25` is already inside `10.1.0.0/24`)!,Private IPs illegal,Needs IPv6,60,2
+"A `traceroute` reaches hop 4 (`198.51.100.1`), then prints `* * *` for hops 5–30. Two probable causes?",Bad cat6 at desk,Missing keyboard,Firewall filters ICMP TTL Exceeded or traffic drops past hop 4,Loopback broke,60,3
+"Why did `allocate_vlsm('10.20.0.0/26', [('A', 40), ('B', 40)])` raise `ValueError: Supernet exhausted`?","Two 40-host subnets need `/26` each (128 IPs total), overflowing `/26`!",A and B must be /30,Supernet must be 192.168,Python bug,60,1
+A network scan shows UDP port 161 (SNMPv2) and TCP port 21 (FTP) open to the internet. Risk?,UDP 161 is encrypted,Cleartext FTP leaks passwords; SNMPv2 risks community brute-force,FTP uses SSH,Safe if /24,60,2
+Why does `198.51.100.10` fail `ip.is_private` vs RFC 1918 checks in Python 3.15?,SyntaxError,Python ignores /24,198.51.100 is IPv6,`ipaddress.is_private` flags RFC 5737 TEST-NETs; check RFC 1918 nets,60,4
+Wireshark shows repeated `SYN -> [no SYN-ACK]` toward `10.20.0.5:443`. Diagnose.,ARP poisoned,Silent firewall drop or filtered port 443 (`RST` means closed port),DNS failed,UDP failed,60,2
+Why do clients still reach `10.0.0.50` on the same LAN even if Default Gateway fails?,Same-subnet traffic uses ARP + L2 switching bypassing the router,Switch guesses IP,UDP bypasses subnet,DNS routes locally,60,1
+A developer configures subnet mask `255.255.255.252` (`/30`) for a 5-PC office. What happens?,Turns into IPv6,Disables TCP,Only 2 usable IPs exist; 3 PCs get IP conflicts or cannot connect!,Works for 10 PCs,60,3
+Why does `diagnose_ip_dhcp 169.254.99.4` print `APIPA_DHCP_FAIL`?,DNS error,Normal production router IP,APIPA link-local IP shows DHCP Offer/Ack timed out cleanly,Loopback IP,60,3
+"Design non-overlapping VLSM in `172.16.10.0/24` for 110, 50, 20 hosts & two `/30`s.",Put WAN at .0/30 first then /25 at .4,"/25 (.0), /26 (.128), /27 (.192), /30 (.224 & .228) — 0 overlaps",Use 169.254/16,Give everyone /24,90,2
+Defend migrating from legacy FTP/Telnet/HTTP to SSH/SFTP/HTTPS across every campus device.,Bypasses subnet masks,Removes need for switches,Makes packets larger only,"Stops plaintext eavesdropping, session hijack, and wire tampering",90,4
+Evaluate using `ipaddress` stdlib validation instead of regex-only string parsing in network automation scripts.,Regex is faster always,Catches invalid `300.x` octets and computes exact broadcast masks,Regex handles VLSM,ipaddress requires root,90,2
+Select the best dual-stack migration plan introducing IPv6 without breaking IPv4 services.,Leave IPv6 firewall wide open,Block ICMPv6 completely,Disable IPv4 overnight,Run Dual Stack (IPv4 + IPv6) with parity firewall ACLs on both,90,4
+Critique blocking ALL ICMP packets blindly on corporate firewalls.,Breaks Path MTU Discovery & IPv6 ND; allow core ICMP types,Always block 100% ICMP,ICMP causes Wi-Fi fires,Stops SQL injection,90,1
+Recommend storage architecture for high-speed VMware ESXi datastore LUNs vs shared team PDF folders.,Use FAT32 USB,Use HTTP,Put VMs on public Wi-Fi,SAN (iSCSI/FC) VLAN for VM block LUNs; NAS (SMB/NFS) for shared files,90,4
+"Why harden small office routers by changing default credentials, disabling WAN admin UI, and updating firmware?",Speeds up cable,Default passwords + public admin GUIs get botnet-hijacked in minutes,Extends Cat6 to 500m,Deletes DNS,90,2
+How do you verify a subnet allocation plan BEFORE applying it to production switches?,Plug in cables and hope,Disable gateways,Guess subnet masks,Verify zero CIDR overlaps in Python `allocate_vlsm` before deploy,90,4
+Explain why knowing exact IANA ports accelerates firewall rule auditing and incident response.,All apps use port 80,Ports only matter in browsers,"Unusual listening ports (`4444`, `31337`) trigger triage immediately",IANA encrypts packets,90,3
+Synthesize Volume 2: how do RHCSA Linux systems (`05–06`) and CCNA L1–L3 (`07–08`) form the backbone of cyber defense?,Linux skips IP,CCNA avoids Linux,Only GUI firewalls exist,"Routers, containers & firewalls build on Linux processes + L3/L4 IPs",90,4

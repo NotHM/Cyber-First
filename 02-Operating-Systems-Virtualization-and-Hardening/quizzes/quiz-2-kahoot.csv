@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+A server has 32 GB RAM and reserves 4 GB for HostOS. Three 10 GB VMs are requested. Result?,Fits with 4 GB spare,Fails CPU check only,Fits with 2 GB spare,Overcommits by 2 GB,60,4
+"Given host_ram=64, reserve=4, per_vm=8, how many full VMs fit?",7,8,6,9,60,1
+"An endpoint passes disk_encryption, firewall, updates, and user, missing MFA. Score (out of 5)?",60%,80%,100%,90%,60,2
+Which SQL statement safely queries hosts with patch_level < target?,cur.execute('... < ' + str(t)),"cur.execute('... < ?', (t,))",cur.execute(f'... < {t}'),eval(sql),60,2
+A company statically links a GPL-3.0 library into a paid closed binary without publishing source. Violation?,Only on Windows,"No, GPL allows closed binaries","Yes, violates GPL-3.0 copyleft disclosure",Only if written in Python,60,3
+"After disabling System Restore and scanning in Safe Mode, malware reappears after reboot. Missing step?",Disable BitLocker,Check tasks/startup keys & re-enable System Restore post-scan,Skip backups,Open PSU,60,2
+"Why does `awk -F= '$1 == ""ID"" {gsub(/""/, """", $2); print $2}'` strip quotes?",To convert to binary,ID values in os-release are often quoted,awk crashes on letters,To trigger sudo,60,2
+A classroom hypervisor runs 8 VMs on 4 CPU cores with 4 GB free RAM. Sluggish UI indicates?,Overcommitted vCPU contention,Missing PDF viewer,RAID 1 mirroring,Too much ECC RAM,60,1
+Evaluate storing mobile lab laptops unencrypted vs BitLocker+TPM for field trips.,No difference on SSDs,BitLocker+TPM prevents offline disk extraction if stolen,TPM prevents phishing,Unencrypted is faster,90,2
+"When migrating a legacy Windows 7 control app to Windows 11, safest strategy?",Use Telnet,Turn off UAC,Disable firewall and run as Admin,Isolate inside a non-networked VM or compatibility sandbox,90,4
+A small studio stores backups on an external USB drive plugged into the same PC 24/7. Critique.,Fails offsite/offline isolation; ransomware encrypts plugged USB,Meets Type-1 hypervisor rule,Valid only on APFS,Satisfies 3-2-1 completely,90,1
+What does `verify_backup_321 3 1 1` return and why?,Deletes snapshots,Prints rhel,Non-zero (fails media diversity >= 2),0 (passes),60,3
+Which OS model grants central administrators total control over kernel patches & telemetry?,Linux Server (RHEL/Ubuntu),Guest browser,Mobile closed iOS,Closed embedded kiosk,90,1
+"After a BIOS/UEFI firmware update, BitLocker prompts for a 48-digit recovery key. Why?",PCR measurements in TPM changed legitimately,Hard drive failed completely,User forgot password,RAM lost power,60,1

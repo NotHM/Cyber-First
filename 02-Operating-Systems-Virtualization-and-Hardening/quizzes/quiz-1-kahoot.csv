@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which hypervisor type installs directly onto bare-metal server hardware?,Container shim,BIOS wrapper,Type-1,Type-2,20,3
+What does the '1' stand for in the 3-2-1 backup rule?,1 copy stored offsite/offline,1 hour RPO,1 RAID array,1 cloud provider only,20,1
+Which macOS feature encrypts the entire startup disk at rest?,Gatekeeper,FileVault,Time Machine,Spotlight,20,2
+Which open-source license allows commercial closed-source bundling without disclosing source?,AGPL-3.0,Copyleft,MIT,GPL-3.0,30,3
+Why is a VM snapshot NOT a replacement for a 3-2-1 backup?,Snapshots disable networking,Snapshots delete CPU cores,Snapshots encrypt RAM only,Snapshots live on the same underlying storage,30,4
+Which SQL practice stops untrusted input from altering query structure?,String f-strings,Base64 encoding SQL,Parameterized ? placeholders,Uppercase keywords,30,3
+What is the purpose of a TPM chip paired with BitLocker?,Boost Wi-Fi speed,Bind disk decryption keys to verified hardware boot state,Run Linux VMs,Cool CPU cores,30,2
+Which OS category prioritizes deterministic real-time deadlines on industrial gear?,Mobile OS,Desktop GUI,Embedded / RTOS,Workstation OS,20,3
+"In malware removal, what should happen right after identifying malware symptoms?",Wipe the drive immediately,Update printer firmware,Post on social media,Quarantine the infected system,30,4
+Where do standard Linux distributions record OS name and version metadata?,/boot/efi,C:\Windows\System32,/tmp/version,/etc/os-release,20,4
+Which role uses MDM to remotely wipe lost corporate tablets?,DNS server,Hypervisor BIOS,DHCP scope,Mobile Device Management,20,4
+Why should daily workstation users avoid logging in as Administrators?,Prevents BitLocker,Disables web browsers,Admin accounts run slower,Limits blast radius if malware executes,30,4
+Which database component enforces valid parent-child relationships across tables?,Foreign key,View,Trigger only,Index,20,1
+What does VirtualBox represent?,Type-2 hosted hypervisor,Embedded firmware,Type-1 hypervisor,Relational DB,20,1

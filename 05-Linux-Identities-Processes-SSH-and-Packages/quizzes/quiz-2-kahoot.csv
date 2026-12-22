@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Inspect `backdoor:x:0:0::/tmp:/bin/sh` in `/etc/passwd`. What critical finding triggers?,Wrong home directory only,Unauthorized UID 0 superuser account,Valid service user,Expired password,60,2
+What does `sshd -t` prevent when updating `/etc/ssh/sshd_config` remotely?,Password expiry,Daemon crash locking out remote SSH admins,CPU overheating,SELinux enforcement,60,2
+Trace `awk -F: '$7 !~ /(nologin|false)$/ {print $1}' /etc/passwd`.,Prints accounts with interactive login shells,Locks all accounts,Prints UID 0 only,Prints system daemon accounts only,60,1
+"A developer runs `usermod -G docker alice`, and Alice loses her `wheel` sudo access! Why?",docker bans wheel,Missing `-a` flag replaced all supplementary groups with `docker`,Alice expired,chmod broke sudo,60,2
+"A 2-core server shows load average `8.50, 7.90, 6.20` (`uptime`). Diagnose.",Healthy idle load,RAM leak fixed,Heavy CPU/I/O saturation (~4x core count queueing),Disk 100% empty,60,3
+Why does `audit_sshd_config` reject `MaxAuthTries 6` and `PasswordAuthentication yes`?,Blocks systemd,Uses wrong port,Breaks Ed25519 keys,Allows repeated password guessing over SSH,60,4
+Which command locks local account `intern01` immediately without deleting their audit files?,userdel -r intern01,kill -9 1,usermod -L intern01,rm -rf /home/intern01,60,3
+Compare `systemctl disable nginx` vs `systemctl mask nginx`.,disable deletes binary,mask uninstalls RPM,Identical,disable turns off autostart; mask `/dev/null` blocks manual start,60,4
+A junior sysadmin copies `id_ed25519` (private key) onto a remote server's `authorized_keys`. Fix!,Enable root SSH,"Delete private key from server, rotate keys, push ONLY `.pub`",chmod 777 private key,Keep private key there,90,2
+Why prefer `dnf update --security` or regular repo patching over downloading random `.rpm` binaries?,Repos skip kernel fixes,Repos verify GPG package signatures and resolve dependencies cleanly,dnf disables SELinux,Random RPMs are faster,90,2
+What is wrong with assigning `ALL=(ALL) NOPASSWD: ALL` to every developer in `/etc/sudoers`?,Syntax error in visudo,Breaks SSH keys,Violates least privilege and removes password re-auth if shell is hijacked,Blocks `top`,90,3
+Diagnose why `ssh -i ~/.ssh/id_ed25519 ops@10.0.1.5` prompts for password after `chmod 777 ~/.ssh`.,Port 22 closed,Key algorithm invalid,DNS failed,Server ignores key because `~/.ssh` is world-writable (`StrictModes`),60,4
+Recommend `nmcli` steps to switch DHCP NIC `eth0` to static `10.10.1.20/24` with GW `10.10.1.1`.,rm /etc/hosts,nmcli con mod eth0 ipv4.method manual ipv4.addresses 10.10.1.20/24,ping 10.10.1.1,ifconfig down,60,2
+Critique running a noisy cryptominer detection check solely via `ps aux | grep` without verifying systemd.,ps cannot show PIDs,kill -9 deletes systemd,systemd slows CPU,Malware can respawn via a hidden systemd unit/timer seconds after `kill -9`,90,4

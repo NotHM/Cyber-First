@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+In what order does a router process statements inside an Access Control List?,Alphabetical,Bottom-up,"Top-down, stopping at first match",Highest port number first,20,3
+Which ACL type filters traffic exclusively by Source IPv4 address (`1–99`)?,Reflexive ACL,MAC ACL,Extended ACL,Standard ACL,20,4
+Where do best practices place Extended IPv4 ACLs (`100–199`)?,Closest to the destination,Inside DHCP,Closest to the source,Only on switches,20,3
+What does `PAT` stand for in Cisco NAT Overload?,Protocol Auth Token,Packet Access Tunnel,Port Address Translation,Primary Address Table,20,3
+Which IPsec protocol encrypts packet payloads for confidentiality?,GRE (47),ESP (50),AH (51),ICMP (1),20,2
+Which UDP port handles standard IKE key exchange (prior to NAT-T)?,161,500,22,123,20,2
+Which SNMP version adds user-based SHA authentication and AES encryption (`authPriv`)?,SNMPv1,SNMPv3,SNMPv2c,Syslog,20,2
+What Syslog severity number represents Debug messages (lowest urgency)?,0,3,7,5,20,3
+Which QoS DSCP class prioritizes interactive real-time voice (`VoIP`) frames?,Best Effort (0),Null0,Expedited Forwarding (EF 46),CS1 Scavenger,20,3
+What two planes does Software-Defined Networking (`SDN`) separate?,VLAN and STP,Layer 1 and Layer 2,Control Plane and Data Plane,RAM and CPU,20,3
+Why put specific `deny` entries ABOVE broader `permit` entries in an ACL?,Syntax error,Permit always overrides,First-match halts at broader permit making lower denies dead code,Deny rules use more CPU,30,3
+Contrast `Stateless Router ACLs` vs `Stateful Next-Gen Firewalls (NGFW)`.,NGFW ignores IPs,Stateless inspects single packets; Stateful tracks active connections,Identical hardware,Stateless drops HTTPS,30,2
+Why isolate public Web/Mail servers inside a `DMZ` network segment?,Eliminates HTTPS,Removes DNS,Makes Wi-Fi faster,Isolates public servers from direct L2/L3 paths into internal DBs,30,4
+"Distinguish `Inside Local`, `Inside Global`, `Outside Local`, and `Outside Global` in NAT.",Inside Global stays RFC1918,NAT hides MACs only,Inside Local = private IP; Inside Global = public IP; Outside = remote,All four are identical,30,3
+Why is PAT (`NAT Overload`) nearly universal across homes and enterprises?,PAT stretches scarce IPv4 by multiplexing 1000s across 1 IP via ports,Static NAT is banned,PAT removes gateways,PAT encrypts traffic,30,1
+Compare `Site-to-Site IPsec VPN` vs `Remote-Access Client VPN`.,Site-to-Site needs zero routers,No difference,Site-to-Site joins gateways; Remote-Access connects roving laptops,Remote-Access uses AH only,30,3
+Contrast `Traffic Policing` vs `Traffic Shaping` when enforcing WAN bandwidth caps.,Identical,Shaping drops packets blindly,Policing drops spikes sharply; Shaping buffers/smooths bursts cleanly,Policing queues indefinitely,30,3
+"Why synchronize ALL routers, switches, firewalls, and servers via authenticated **NTP**?",NTP updates IOS,Unaligned device clocks break multi-host SIEM attack timelines,NTP speeds OSPF,Fixes bad cables,30,2
+Explain why `Spine-Leaf` topology became standard in modern cloud/AI data centers.,Replaces optical fiber,Eliminates IPs,Uses fewer cables always,Equal 2-hop paths between any leaf racks prevent tree bottlenecks,30,4
+"How do `Ansible`, `Terraform`, and REST APIs prevent configuration drift across 100 switches?",Forces manual SSH typing,Reboots switches daily,Idempotent declarative configs keep all switches identically compliant,Disables ACLs,30,3
+Which Extended ACL line permits TCP HTTPS (`443`) from anywhere ONLY to Web Server `10.60.1.10`?,permit 443 all,access-list 110 deny ip any any,access-list 10 permit 10.60.1.10,access-list 110 permit tcp any host 10.60.1.10 eq 443,60,4
+Which IOS commands configure PAT Overload on pool `NAT_ACL` using WAN interface `Gi0/1`?,snmp-server v3,ip route 0.0.0.0,ip nat inside source list NAT_ACL interface Gi0/1 overload,ip nat static 192.168.1.1,60,3
+What does `evaluate_acl` return for `UDP -> 10.0.0.1:53` when ACL only permits `TCP -> :443`?,"{'action': 'DENY', 'matched_rule_index': -1}",SyntaxError,PERMIT 0,Matches TCP,60,1
+"Rules: 0=`PERMIT TCP ANY->ANY:80`, 1=`DENY TCP ANY->ANY:80`. Which index is flagged shadowed?",`[]`,`[-1]`,`[1]`,`[0]`,60,3
+"What does `translate_nat_pat('10.0.1.5', 4000, '198.51.100.1', tbl)` guarantee if called TWICE with same args?",Allocates 2 ports,Returns 10.0.1.5,Raises error,Reuses the same `198.51.100.1:port` mapping cleanly without duplicates,60,4
+Which IOS command turns on secure SNMPv3 authenticated + encrypted polling?,snmp-server group SEC v3 priv + user auth sha + priv aes 128,snmp-server v1,no snmp enable,snmp-server community public RO,60,1
+Which command enables Syslog logging to remote SIEM `10.90.0.50` at minimum severity `warnings (4)`?,debug ip packet,no service timestamps,logging host 10.90.0.50; logging trap warnings,logging off,60,3
+Why does `audit_snmp_config` in `lab.sh` assert `grep -q 'authPriv'`?,Tests Wi-Fi channel,Checks MTU,Asserts mandatory SHA auth + AES encrypted SNMPv3 mode cleanly,Checks Telnet banner,60,3
+Which HTTP status code from a REST SDN controller indicates a newly created VLAN object succeeded cleanly?,500 Server Error,201 Created (or 200 OK),403 Forbidden,404 Not Found,60,2
+Which Cisco CLI command inspects live inside/outside NAT translations?,show ip nat translations,show vlan brief,show spanning-tree,show ip ospf neighbor,60,1
+"You apply ACL `105` inbound on `Gi0/0`, permitting HTTP `80/443`, and suddenly ALL DNS lookups stop working! Cause?",Forgot `permit udp any any eq 53` before implicit deny dropped DNS!,NTP skewed,Switch lacked PortFast,PAT blocked HTTP,60,1
+`show ip nat statistics` shows 0 hits even with a PAT rule defined! Most common oversight?,Trunk pruned,SNMP blocked NAT,QoS slowed packets,Missing `ip nat inside`/`outside` tags or mismatched NAT source ACL,60,4
+Why avoid ACL `permit tcp any 10.0.0.0/8 eq 22` even when servers enforce SSH keys?,Port 22 disables TLS,ACLs slow Gigabit links,Internal switches drop SSH,Exposes internal SSH directly globally; gate via VPN/jump-bastion IPs,60,4
+"During a site-to-site IPsec debug, `Phase 1` completes (`QM_IDLE`), yet `Phase 2` fails immediately. Most common cause?",Broken fiber light,Wrong SNMP string,Asymmetric Phase 2 crypto ACLs mismatch between HQ and Branch peers,Clock off by 1ms,60,3
+Why do incident responders prefer `NetFlow + Syslog` over storing full PCAPs for 365 days?,Full 10Gbps PCAP breaks storage; flow/log telemetry retains core truth,PCAPs hold zero IP data,Syslog encrypts AES,NetFlow replaces firewalls,60,1
+What risk triggers if an SDN script calls REST `PUT` with 1 ACL rule instead of `PATCH`?,`PUT` overwrites entire ACL (wiping rules); `PATCH` edits safely!,Both identical,PUT ignores ACLs,PATCH deletes controller,60,1
+Why can an attacker monitoring unencrypted `SNMPv2c` read/write traffic compromise a network in 30 seconds?,v2c disables OSPF,SNMP encrypts passwords,UDP 161 blocks firewalls,Sniffing cleartext `private` lets attackers overwrite router configs!,60,4
+A company configures `debug ip packet` remotely over SSH on a loaded core router and locks up the whole chassis! Why?,SSH uses too much RAM,ACL 100 failed,PAT looped,Unfiltered `debug` swamps CPU interrupts dropping OSPF and SSH links,60,4
+Why must inbound internet ACLs ALWAYS drop packets claiming your own internal RFC1918 source IP (`spoofed ingress`)?,RFC1918 breaks HTTP,Stops DHCPv4,Router drops local LAN,External packets spoofing internal RFC1918 source IPs fail BCP 38,60,4
+Why does binding static 1:1 DMZ NAT `.50` without `overload` break outbound workstation browsing?,Dedicated 1:1 static NAT locks `.50` solely to DMZ; outbound needs PAT,SNMP blocked IP,VLAN 60 dropped,DMZ lacks DNS,60,1
+"Architect the complete enterprise perimeter covering LANs, DMZ, branch VPN & telemetry.",NGFW + BCP38/ACLs + DMZ + PAT + IKEv2/ESP VPN + SNMPv3 + Syslog + NTP,Disable NAT and ACLs,Use Telnet + SNMP public + AH-only VPN,Connect internal switches straight to ISP modem with permit any,90,1
+Why is automated `detect_shadowed_acl_rules` validation crucial before deploying firewall rule edits across 50 sites?,Stops dead-code emergency blocks placed below broad permits pre-push,Speeds OSPF Hellos,Encrypts packets,Fixes Wi-Fi channels,90,1
+Compare traditional `Cisco IOS CLI SSH automation` vs modern `NETCONF/RESTCONF JSON/YANG APIs`.,Structured JSON/YANG schemas eliminate fragile CLI screen-scraping,CLI text never changes,REST disables HTTPS,Identical reliability,90,1
+Evaluate replacing legacy leased T1 WAN lines with Encrypted `SD-WAN (IPsec over dual Broadband + 5G)`.,T1 runs faster,Broadband has zero privacy,SD-WAN removes ACLs,Cuts leased-line cost scaling bandwidth via encrypted IKEv2 overlays,90,4
+How safely handle legacy sensors limited to SNMPv2c while locking down enterprise telemetry?,Enable Telnet,Isolate legacy gear in OOB Mgmt VLAN with RO ACL strictly to poller,Throw out building HVAC,Leave private RW on public Wi-Fi,90,2
+"Why does `evaluate_acl` return `{action, matched_rule_index}` rather than just a boolean `True/False`?",Booleans are invalid,Uses more CPU,Surfaces the exact winning rule index enabling fast ACL audit proofs!,Hides implicit deny,90,3
+Why avoid letting 50 internal core switches query external `pool.ntp.org` directly?,Saves 1 switch port,Faster clock sync,Avoids UTC,Expose only 2 hardened internal NTP masters externally; feed LAN in!,90,4
+"How do DMZ segmentation, stateful firewalling & QoS shield VoIP during traffic floods?",DMZ stops cables breaking,Edge rate-limits drop floods early while QoS shields VoIP EF queues,No interaction exists,QoS stops SQL injection,90,2
+"Why manage ACLs, NAT, OSPF, and SDN JSON payloads via Git-tracked CI/CD pipelines?",Slower incident response,"Adds peer review, automated ACL shadow tests, rollback & audit logs",Replaces firewalls,Removes TCP/IP,90,2
+Synthesize Units 09–12 (`Volume 3`) into a coherent enterprise network engineering workflow.,"Harden L2 edge, converge L3 OSPF core & guard/automate perimeter",Disable L2 completely,Each layer works identically alone,Only passwords matter,90,1

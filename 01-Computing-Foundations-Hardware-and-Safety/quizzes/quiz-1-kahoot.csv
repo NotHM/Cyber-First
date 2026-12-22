@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+How many bits make up one byte?,16 bits,8 bits,4 bits,32 bits,20,2
+What is hexadecimal 0x0F in decimal?,31,10,16,15,20,4
+Which memory type clears completely when AC power is removed?,NVMe SSD,DDR5 RAM,MicroSD card,ROM BIOS,20,2
+Which firmware feature verifies bootloader signatures before OS startup?,FAT32,UEFI Secure Boot,RAID 0,Bluetooth,30,2
+What built-in resistor protects technicians inside an ESD wrist strap?,0 Ohm direct wire,10 Ohm fuse,1 MOhm resistor,100 kV diode,20,3
+Why must technicians NEVER open a sealed desktop PSU?,Capacitors hold lethal high voltage,Warranty sticker voids BIOS,Fans spin backwards,It erases NVMe data,30,1
+Which RAID level offers zero fault tolerance?,RAID 10,RAID 5,RAID 1,RAID 0,20,4
+Which file system supports 4GB+ files natively across both Windows and macOS?,exFAT,FAT32,ext4,APFS,30,1
+What does SMART telemetry monitor on storage drives?,CPU voltage,Wi-Fi encryption,Printer toner level,Drive health & impending disk failure,20,4
+Which standard governs safe recycling of motherboards and old displays?,R2 / e-Stewards,802.1Q,PCI-DSS,WPA3,20,1
+Why do 4 TB hard drives show ~3.63 TiB inside an OS?,UEFI hides partitions,Base-10 TB vs Base-2 TiB math,Bad sectors lock space,RAID reserves 10%,30,2
+Which bus connects high-speed NVMe SSDs and GPUs to the CPU?,VGA,PS/2,PCIe,SATA 1.0,20,3
+What is the smallest storage unit representing a single hex digit?,Nibble,Kilobyte,Word,Bit,20,1
+How should a swollen lithium-ion laptop battery be handled?,Puncture to vent gas,Freeze overnight,Toss in office trash,Isolate in sand & EPA recycler,30,4

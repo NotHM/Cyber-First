@@ -1,0 +1,14 @@
+[project]
+name = "cyber-first"
+version = "1.0.0"
+description = "Cyber-First — Open-source 2-Year High School CTE IT Security & Dual-Enrollment (ITS/CIS 101-202) curriculum uniting Shell/Bash, Linux (RHCSA), Cisco Networking (CCNA), CompTIA ITF+/A+/Security+, Ethical Hacking Essentials, Python 3 security engineering, and roadmap.sh depth."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.cyber_first]
+units = 16
+lessons_per_unit = 5
+total_lessons = 80
+zero_external_deps = true

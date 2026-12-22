@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+"Which OSI layer handles physical electrical signals, light pulses, and cables?",Layer 7 Application,Layer 1 Physical,Layer 3 Network,Layer 2 Data Link,20,2
+Which OSI layer handles end-to-end logical IP addressing and routing?,Layer 5,Layer 3,Layer 4,Layer 2,20,2
+Which OSI layer establishes TCP/UDP ports and reliable segmentation?,Layer 4,Layer 3,Layer 2,Layer 6,20,1
+"Which OSI layer handles data formatting, character encoding, and encryption?",Layer 7,Layer 5,Layer 6 Presentation,Layer 3,20,3
+Which network topology connects all devices to a central switch?,Bus,Ring,Daisy Chain,Star,20,4
+Which connector terminates standard Cat6/Cat6a Ethernet patch cables?,BNC,LC Fiber,RJ45 (8P8C),DB9,20,3
+What does `UTP` stand for?,Unshielded Twisted Pair,Universal Trunk Port,Unified Transport Protocol,User Terminal Path,20,1
+What hex string represents an Ethernet broadcast destination MAC?,00:00:00:00:00:00,127.0.0.1,FE80::1,FF:FF:FF:FF:FF:FF,20,4
+What table does a Layer 2 switch store MAC-to-port bindings in?,Routing RIB,DNS Zone,CAM (MAC Address) Table,ARP Cache,20,3
+Which IOS command sets a switch login legal warning banner?,banner motd #Authorized Only#,show vlan,ip route,hostname SW1,20,1
+Why are copper pairs twisted inside a Cat6 cable?,Extends length to 5 km,Increases wire thickness,Carries light signals,Cancels electromagnetic crosstalk between adjacent pairs,30,4
+Contrast Multi-Mode Fiber (MMF) and Single-Mode Fiber (SMF).,SMF is orange,Identical cores,MMF reaches 80 km,MMF serves short campus links; SMF uses single-mode laser over km,30,4
+Explain why switches drop `CRC` / `FCS` corrupt frames in Store-and-Forward mode.,Assigns IP addresses,Encrypts frame payload,Prevents broken packets wasting downstream bandwidth and CPU cycles,Fixes cabling automatically,30,3
+How does `unknown unicast flooding` differ from `forwarding` on a switch?,Identical,Flooding always drops,Forwarding uses IP only,Floods unknown unicast out other ports; unicasts once MAC is learned,30,4
+Contrast a legacy Ethernet Hub (L1) and a modern Ethernet Switch (L2).,Switches have 1 collision domain total,Hubs route IPv6,Hubs run faster,Hub repeats to all ports; switch isolates per-port collisions,30,4
+Why does a router NOT forward Ethernet Layer 2 broadcasts (`FF:FF:FF:FF:FF:FF`) across subnets?,Broadcasts are encrypted,Routers lack MACs,Routers only speak USB,Prevents local LAN ARP/discovery noise from flooding the entire internet,30,4
+Explain the role of the EtherType field (`0x0800` vs `0x86DD` vs `0x0806`) in an Ethernet frame.,"Identifies encapsulated L3 payload (`IPv4`, `IPv6`, or `ARP`)",Sets cable speed,Tracks switch VLAN,Stores TTL,30,1
+Contrast full-duplex and half-duplex Ethernet.,Identical,Half-duplex is faster,Full-duplex uses coax,Full-duplex sends+receives simultaneously; half-duplex runs CSMA/CD,30,4
+Why is `transport input telnet` insecure on switch VTY lines?,Telnet runs only on fiber,Telnet uses too much RAM,Telnet transmits admin credentials and commands in plaintext,Telnet disables ARP,30,3
+How does `service password-encryption` help (and still fall short of `enable secret`)?,Uses AES-256-GCM,Hides plaintext config strings weakly (Type 7); use `enable secret`,Blocks SSH,Encrypts packets,30,2
+Convert hexadecimal `0xC0` (first octet of `192.168.1.1`) to decimal.,224,200,192,168,60,3
+Convert decimal `168` to 8-bit binary.,11000000,10101000,11001000,10101010,60,2
+How many cables are required to fully mesh 4 core routers?,6,12,4,8,60,1
+Select cable medium for a 90 m office desk run (`select_fiber_medium 90`).,Token Ring,SMF,MMF,CAT6A,60,4
+"Select cable medium for a 4,000 m inter-building campus link.",Bluetooth,SMF,CAT6A,MMF,60,2
+"In `map_osi_layer(4)`, what PDU name is returned?",Packet,Segment,Frame,Bits,60,2
+A switch receives a frame from `00:11` on `Gi0/3` destined for `00:22` (learned on `Gi0/5`). Action?,ROUTE,DROP_SAME_PORT:Gi0/3,FORWARD:Gi0/5,FLOOD_EXCEPT:Gi0/3,60,3
+"With `arp_table=[('10.0.0.1','AA:11'),('10.0.0.2','BB:22'),('10.0.0.1','CC:33')]`, `detect_arp_spoofing` gives?",['10.0.0.2'],['AA:11'],['10.0.0.1'],[],60,3
+Which IOS command verifies learned MAC addresses on a Cisco switch?,ping 127.0.0.1,ls -Z,show mac address-table,show ip route,60,3
+Which IOS command saves active RAM running configuration to startup NVRAM?,copy running-config startup-config,show version,erase startup-config,reload,60,1
+A workstation moves from port `Gi0/1` to `Gi0/8` on the same switch. What happens when it transmits?,Switch drops all frames for 5 minutes,IP changes automatically,Switch updates CAM entry for that MAC to `Gi0/8` immediately,Router crashes,60,3
+A technician swaps a Cisco console cable (`rollover`) with an Ethernet patch cable and sees garbage/no output. Why?,Switch lacks IP,MAC address expired,Cat6 is too fast,RS-232 serial pinouts differ physically from 802.3 Ethernet pairs,60,4
+Two switches connect over MMF using incompatible 1000BASE-SX vs 1000BASE-LX optics. Symptom?,Duplex halves only,Link stays down/err-disabled due to mismatched 850nm vs 1310nm wavelengths,ARP spoofs,VLAN 1 deletes,60,2
+"A network slows to a crawl and Wireshark reveals 50,000 duplicate ARP broadcasts/sec circulating endlessly. Cause?",Expired SSH key,Unchecked Layer 2 switch loop causing a broadcast storm (no STP!),Bad SSD,Wrong timezone,60,2
+Why can `arp -a` on a victim PC reveal an active ARP MITM attack?,Distinct IPs (`.1` gateway and `.55` host) share one attacker MAC!,All entries disappear,MAC changes to IPv6,Port 443 closes,60,1
+Why did `simulate_cam_switch` drop a frame when `cam[dst] == in_port`?,Frame was TCP,Switch out of RAM,VLAN mismatch,Same collision segment handles local traffic; echo wastes frames,60,4
+A new Cat6 wall jack connects at 100 Mbps instead of 1000 Mbps. Cable tester shows Pin 7-8 open. Diagnose!,Switch only speaks IPv6,Needs SMF fiber,1000BASE-T uses all 4 copper pairs (8 wires); 100BASE-TX needs 2,Bad DNS,60,3
+Why shouldn't switch ports carry `speed 1000` hardcoded on one side while the other runs `auto`?,Stops SSH,Breaks MAC learning,Deletes VLANs,Disabling auto-negotiation on one side often forces duplex mismatch on peer,60,4
+"Why do modern switches restrict MAC table capacity (e.g. 8,192 entries), and what happens if flooded?","MAC floods fill the CAM table, forcing hub-style traffic broadcasts",Converts to SMF,Encrypts frames,Switch reboots cleanly,60,1
+Why is `banner motd` legally important before login prompts?,Displays legal notice banning unauthorized login (never 'Welcome'),Configures VLAN 1,Hashes passwords,Blocks brute force,60,1
+Design the physical uplink and topology connecting 4 campus buildings 800m apart to a central core.,Star/Spine-Leaf over redundant SMF fiber trunks with dual LACP,Single Cat6 daisy chain,Wi-Fi mesh only,Full-mesh Cat5,90,1
+Defend using OSI bottom-up troubleshooting (`L1 -> L2 -> L3 -> L7`) when a workstation loses network access.,Skips physical checks,Catches unplugged patch cords early before wasting time on DNS logs,Replaces router first,Starts at Browser CSS,90,2
+Critique connecting an unmanaged $15 mini-switch under a desk into an enterprise jack.,Doubles fiber distance,Improves STP,Triggers multi-MAC loops and breaks single-host port security,Adds Layer 3 routing,90,3
+Select the best switch management lockdown baseline before putting a switch in a wiring closet.,No passwords for speed,"Kill Telnet/HTTP, use SSHv2, `enable secret`, timeouts, shut unused",Leave default admin/admin,Enable Telnet everywhere,90,2
+Explain why a Layer 2 broadcast storm hurts Availability far more severely than a single dropped TCP packet.,TCP lacks ports,Switches delete MACs,Broadcasts bypass fiber,Unchecked L2 broadcasts replicate wire-speed and stall CPUs fast,90,4
+Compare copper UTP vs fiber optic cabling for high-security government/defense server rooms.,Copper is immune to tapping,Fiber leaks zero RF emanations and resists electromagnetic wiretapping/EMI,Copper runs 10 km,Both emit RF equally,90,2
+Why map security incidents explicitly to an OSI layer during team handoffs?,Isolates L1 cable/L2 ARP bugs rapidly from L3 routing or L7 HTTP,Shortens passwords,Disables ARP,Replaces Wireshark,90,1
+Recommend how to protect an enterprise access LAN from both ARP spoofing and CAM table flooding.,Combine Port Security + DHCP Snooping + Dynamic ARP Inspection,Use Cat5 only,Disable Ethernet,Replace switches with hubs,90,1
+How does `verify_l2_segment` help students connect Unit 01 binary/hex to real packet headers?,Edits crontab,Ignores binary,Only computes watts,Links 48-bit hex MACs/OUIs straight to switch forwarding tables,90,4
+"Justify testing Ethernet link light, duplex, and `show mac address-table` before running packet captures.",Packet captures break copper,Skip L1 always,MAC tables encrypt TCP,Proves physical link and L2 reachability exist before L3/L7 checks,90,4

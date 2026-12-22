@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which line must appear first in a portable Bash script?,#!/usr/bin/env bash,// bash,#set -e,import bash,20,1
+Which exit status means a Bash command succeeded?,127,2,0,1,20,3
+Which special variable holds the exit code of the last foreground command?,$@,$!,$$,$?,20,4
+Which special variable holds the script's own process ID (PID)?,$$,$0,$#,$?,20,1
+Which keyword stops the current loop iteration and jumps to the next one?,continue,return,exit,break,20,1
+Which conditional construct branches cleanly across multiple string patterns?,for,until,case,while,20,3
+Which command prints the contents of a variable safely with format placeholders?,cut,touch,printf,chmod,20,3
+What does the regex anchor `^` match?,End of line,Start of line,Any digit,Literal caret only,20,2
+What does CIA stand for in information security?,"Cloud, Internet, Auth","Code, Input, Access","Control, Identity, Audit","Confidentiality, Integrity, Availability",20,4
+Which authentication factor is a hardware FIDO2 security key?,Somewhere you are,Something you have,Something you are,Something you know,20,2
+Contrast `break` and `exit 1` inside a Bash `for` loop.,break exits only the loop; exit 1 terminates the entire script,Both do identical things,break deletes variables,exit 1 skips one iteration,30,1
+Explain why `set -x` is valuable when debugging a failing Bash script.,Disables variables,Formats code neatly,Fixes syntax errors automatically,Prints each expanded command and argument right before execution,30,4
+Contrast `while` and `until` loops in Bash.,while loops on exit 0 (true); until loops while non-zero (false),Identical,until runs forever,while reads only integers,30,1
+Why should every command substitution use `$(...)` instead of backticks?,Backticks need root,`$(...)` nests cleanly and avoids subtle backslash escaping bugs,Backticks fail in Linux,`$(...)` encrypts output,30,2
+"Explain why double quotes `""$file""` are mandatory around filenames in Bash.",Converts to uppercase,Disables variables,Prevents word splitting on spaces and unintended wildcard globbing,Creates symlinks,30,3
+Contrast `return` inside a function with `exit` inside a script.,return sets function status; exit terminates the whole shell process,return terminates terminal,Identical,exit returns strings,30,1
+How does `re.fullmatch` differ from `re.search` in Python security validators?,fullmatch ignores case,search is stricter,fullmatch checks entire string; search matches partial substrings,Identical,30,3
+Why must salted passwords never be tested solely against length without checking common patterns?,Dictionaries only hold numbers,Salts expire weekly,"Attackers try top-10,000 leaked passwords like `Password123!` first",Long passwords run slowly,30,3
+Explain the difference between Authentication and Authorization.,AuthN proves identity; AuthZ verifies permitted actions for that identity,AuthZ hashes passwords,Identical,AuthN grants admin rights,30,1
+Why does `set -euo pipefail` prevent silent data corruption in backup pipelines?,Compresses twice,Aborts immediately if `tar` fails before empty backups return 0,Skips permissions,Deletes old backups,30,2
+"Given `log='CVE-2025-1001 from 203.0.113.5'`, what does `extract_iocs_regex` extract?","cve_ids=['CVE-2025-1001'], ipv4_addrs=['203.0.113.5']",Raises ValueError,Only port 22,Empty dict,60,1
+"What does `""${#my_str}""` evaluate to in Bash for `my_str=""cyber""`?",4,0,cyber,5,60,4
+"In Bash string manipulation, what does `${name^^}` produce for `name=""alice""` (Bash 4+)?",ecila,5,alice,ALICE,60,4
+"Given `arr=(web db fw)`, what does `""${#arr[@]}""` return?",web,3,6,0,60,2
+Which arithmetic check tests whether `$tries` is greater than 3 inside `[[`?,[[ -f $tries ]],[[ $tries = 3 ]],"[[ ""$tries"" > 3 ]]","[[ ""$tries"" -gt 3 ]]",60,4
+What does `lint_bash_script` output on strict `set -euo pipefail` + quoted vars?,['MISSING_SHEBANG'],['LEGACY_BACKTICKS'],[] (empty findings list),SyntaxError,60,3
+Which operator appends a default value if `$PORT` is unset without mutating `$PORT`?,${PORT:?8443},${#PORT},${PORT%8443},${PORT:-8443},60,4
+Which command runs `backup.sh` under syntax validation?,cat backup.sh,bash -x backup.sh,bash -n backup.sh,chmod 000 backup.sh,60,3
+Classify `ransomware_lockout` in `classify_cia_impact`.,Authorization,Confidentiality,Availability,Integrity,60,3
+"Write a Bash conditional testing if directory `""$1""` exists.","[[ -z ""$1"" ]]","[[ -d ""$1"" ]]","[[ -f ""$1"" ]]","[[ -n ""$1"" ]]",60,2
+"A script runs `cd ""$TARGET"" && rm -rf *` WITHOUT `set -e`. When `$TARGET` doesn't exist, what deletes?",Nothing happens,Deletes /tmp only,Current working directory files!,Throws Python error,60,3
+"A script runs `cd ""$TARGET""; rm -rf *` without `set -e`. `$TARGET` fails to exist. What breaks?",Nothing deletes,Bash auto-stops,Only hidden files delete,rm -rf * wipes the caller's current directory!,60,4
+Why does `for f in $(cat files.txt)` break on `incident report.txt`?,cat removes .txt,Command substitution splits on spaces into `incident` and `report.txt`,for requires integers,files.txt is read-only,60,2
+A regex `\d+\.\d+\.\d+\.\d+` matches `999.999.999.999`. What must validation verify next?,String contains spaces,File is executable,Each octet integer falls within 0..255,Port is 22,60,3
+Why does `extract_failed_ips` run `grep 'Failed password'` BEFORE `grep -Eo` IPv4 extraction?,Sorts faster only,Makes IPv4 regex invalid,Avoids counting IPs from successful `Accepted publickey` lines,Disables stderr,60,3
+"A teammate sets `set -e` then writes `count=$(grep -c ERR app.log)`. When zero errors occur, script crashes! Why?","grep exits 1 on 0 matches, triggering set -e",count cannot be 0,app.log is deleted,grep lacks -c,60,1
+"Why does `validate_password` check lowercase, uppercase, digit, symbol AND common pattern denylist?",Allows 4-char passwords,Replaces MFA,Blocks weak predictable `Admin123!` passes matching old rule checks,Slows CPU hashing,60,3
+"Analyze `cp -R ""$src""/. ""$dst""/` vs `cp -R $src $dst` when `$src` is `""my logs""`.",Copies only .txt,Unquoted is faster,Both fail on macOS,Quoted `/.` handles spaces/dotfiles safely; unquoted breaks paths,60,4
+Why does `trap cleanup EXIT` outperform calling `cleanup` at the bottom line of a script?,Runs twice faster,Runs even if `set -e` aborts halfway through on line 12,Compresses files,Disables signals,60,2
+"An automated scanner flags `NOW=`date`` in a production script. Why replace with `NOW=""$(date)""`?",`$(date)` caches output,Required by NTFS,Modern `$()` nests cleanly and passes strict linters safely,Backticks return UTC only,60,3
+Architect a bulletproof Bash deployment script for handling sensitive audit archives.,Store passwords inline,Use #!/bin/sh with global /tmp/fixed.txt and chmod 777,Skip quoting and ignore exit codes,"set -euo pipefail, mktemp -d + trap EXIT, quoted vars, shellcheck",90,4
+Defend using `while IFS= read -r line` over `for line in $(cat file)` for security log parsers.,Disables regex,Loads file into RAM twice,"Keeps spaces, blocks `*` globs, streams lines in constant memory",Runs faster only for 2 lines,90,3
+Select the best authentication policy for an admin portal replacing 8-char rotating passwords.,Force 8-char password rotation every 14 days,Remove passwords completely,14+ char passphrases + leaked-password blocklist + hardware FIDO2 MFA,Use SMS only,90,3
+"A script parses user-supplied filenames into `eval ""ls $INPUT""`. Critique and remediate.",CRITICAL command injection via `eval`; pass quoted array args,Use backticks,Safe if INPUT has no spaces,Add `set -x`,90,1
+Compare writing a 50-line log parser in Bash vs Python.,Python cannot call files,"Bash glues Unix streams; Python excels at JSON, logic & unittest",Always use C++,Bash cannot parse text,90,2
+Evaluate how `set -euo pipefail` + `trap` aligns with Availability and Integrity.,Replaces encryption,Halts partial failures (Integrity) and frees stuck locks (Avail),Only helps Confidentiality,Slows disk I/O,90,2
+Why automate Bash regression tests inside isolated `mktemp -d` sandboxes?,Prevents host filesystem side effects and gives repeatable CI runs,Deletes `/etc` safely,Skips `bash -n`,Requires root,90,1
+Recommend how to handle missing optional config flags cleanly in CLI scripts.,Turn off `set -u`,Ignore all arguments,Use `${1:-def}` for optional and `${1:?err}` for mandatory args,Use hardcoded `/tmp`,90,3
+A junior analyst claims 'CIA Triad only applies to network encryption.' Refute with one example each.,Integrity means passwords,Availability means open Wi-Fi,CIA only covers firewalls,"Conf=ACLs/crypto, Integ=hashes/logs, Avail=RAID/DRP/failover",90,4
+Synthesize why `shellcheck` + `unittest` + paper-first trace tables produce safer security automation.,"Linters catch syntax, tests check edges, paper traces clarify rules",Only helps Python,Eliminates all CVEs forever,Reduces code comments,90,1

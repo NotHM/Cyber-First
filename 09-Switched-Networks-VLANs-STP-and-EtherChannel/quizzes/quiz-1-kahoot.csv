@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+How many bytes does an IEEE 802.1Q VLAN tag add to an Ethernet frame?,16 bytes,2 bytes,8 bytes,4 bytes,20,4
+Which protocol enables dynamic open-standard link aggregation up to 8 active ports?,LACP (802.3ad),HSRP,CDP,VTP,20,1
+What does STP elect using the lowest Bridge ID (Priority + MAC)?,Default Gateway,Designated VLAN,DHCP Server,Root Bridge,20,4
+Which command prevents a switch port from negotiating a trunk via DTP?,switchport mode dynamic,spanning-tree portfast,ip routing,switchport nonegotiate,20,4
+Why do switching loops without STP crash a LAN so rapidly?,MAC addresses expire in 1 second,Switches double IP packets,Ethernet L2 frames have no TTL field to expire circulating broadcasts,TCP disables sequence numbers,30,3
+Which inter-VLAN method routes traffic internally inside a Layer 3 switch ASIC?,ARP proxy,Hub repeater,Switched Virtual Interface (SVI),Router-on-a-Stick,20,3
+Which STP feature immediately places an edge workstation port into Forwarding state?,PortFast,Root Guard,BPDU Guard,Loop Guard,20,1
+What does BPDU Guard do if someone plugs a rogue switch into a PortFast access port?,Copies VLAN 99,Elects rogue switch as Root,Enables LACP,Transitions port to err-disabled blocking state,30,4
+How do you configure an LACP EtherChannel that initiates negotiation across multi-vendor switches?,mode passive,mode active,mode desirable,mode on,20,2
+Why should unused native traffic never share VLAN 1 on enterprise 802.1Q trunks?,VLAN 1 supports 10Mbps only,VLAN 1 blocks ARP,Default VLAN 1 increases exposure to double-tagging and management leakage,Switches cannot tag VLAN 1,30,3
+What happens when Switch A uses Native VLAN 99 and Switch B uses Native VLAN 1 on a trunk?,Untagged VLAN 99 frames bleed directly into VLAN 1 on Switch B,EtherChannel speeds double,Faster convergence,TCP encrypts frames,30,1
+Which Cisco IOS command enables Layer 3 routing globally on a multilayer switch?,switchport mode trunk,enable secret,ip routing,no shutdown,20,3
+What default STP Bridge Priority does every unconfigured Cisco switch ship with (before Ext Sys ID)?,32768,16384,4096,65535,20,1
+How do switches decide which port receives a frame when the destination MAC is unknown unicast?,Floods out all ports in that same VLAN except the incoming port,Drops the frame,Broadcasts across every VLAN,Sends ICMP error,30,1

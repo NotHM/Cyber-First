@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which routing rule always executes FIRST during packet forwarding?,Lowest Metric,Lowest Router-ID,Highest Bandwidth,Longest Prefix Match,20,4
+What is the Administrative Distance of a Directly Connected network?,0,1,90,110,20,1
+What is the default Administrative Distance of a Static Route?,0,110,120,1,20,4
+Which IPv4 prefix represents the default route (gateway of last resort)?,127.0.0.0/8,169.254.0.0/16,0.0.0.0/0,255.255.255.255/32,20,3
+Which OSPF area ID must exist as the backbone area in Single-Area OSPFv2?,Area 0,Area 255,Area 1,Area 10,20,1
+Which data structure stores every router's advertised topology state inside an OSPF area?,CAM Table,Link-State Database (LSDB),ARP Cache,DHCP Pool,20,2
+What algorithm converts the OSPF LSDB into loop-free best paths?,Bellman-Ford,Dijkstra SPF,AES-GCM,SHA-256,20,2
+Which wildcard mask matches a single exact IPv4 host (`ip ospf` / ACL host)?,255.255.255.255,0.0.0.255,255.0.0.0,0.0.0.0,20,4
+Which Cisco IOS command configures a deterministic 32-bit OSPF Router-ID?,hostname 1.1.1.1,standby 1 id,router-id 1.1.1.1 (under router ospf),ip router-id,20,3
+What is the default OSPF Dead interval on standard broadcast Ethernet?,120s,10s,20s,40s,20,4
+Why do routers prefer `/26` over `/16` even when `/16` has lower Administrative Distance?,Longest Prefix Match resolves specificity BEFORE comparing AD,/16 drops packets,AD only works in IPv6,Connected beats /32,30,1
+Contrast a standard Static Route against a Floating Static Route.,Floating floats packets via Wi-Fi,Standard uses BGP,Standard static uses AD 1; Floating sets AD > OSPF (e.g. 150) backup,No difference,30,3
+Why must every router in an OSPF network adjust `reference-bandwidth` consistently?,Makes fiber faster,"Default 100 Mbps gives 1G, 10G & 100G links identical cost `1`!",Stops ARP,Reduces CPU temperature,30,2
+What role do the DR (`Designated Router`) and BDR play on Ethernet switches linking 6 OSPF routers?,Centralizes LSAs via DR/BDR giving O(N) peers rather than O(N^2) mesh,Blocks Area 0,Acts as DHCP server,Replaces NAT,30,1
+Why place Loopback interfaces on routers when running OSPFv2?,Blocks ICMP,Encrypts packets,Increases physical ports,"Software loopbacks never drop on link cuts, stabilizing Router-IDs",30,4
+Explain why Link-State routing (`OSPF`) handles complex multi-path campuses better than Distance Vector (`RIP`).,OSPF caps at 5 hops,RIP counts <=15 hops blindly; OSPF computes true bandwidth SPF trees,Identical behavior,RIP is faster,30,2
+How does `CEF (Cisco Express Forwarding)` speed up packet switching inside IOS routers?,Compresses HTTP,Pre-builds FIB + L2 rewrite tables in ASIC avoiding slow CPU paths,Uses Hub mode,Turns off routing tables,30,2
+Why configure `ipv6 route ::/0 <next-hop>` with a link-local next-hop AND outgoing interface?,IPv6 lacks masks,Disables SLAAC,Replaces DNS,Link-local `fe80::` repeats per port so IOS needs the exit interface,30,4
+How does setting `passive-interface default` harden OSPF without disabling routing?,Deletes Area 0,Advertises subnet via LSAs while blocking Hello neighbor peering,Stops advertising subnet,Turns off Ethernet,30,2
+Why does Equal-Cost Multipath (ECMP) improve resilience automatically?,Turns off STP,Deletes ARP,Installs equal-cost next-hops into RIB/CEF sharing load + failover,Doubles MTU,30,3
+Which IOS commands advertise ONLY interface `10.5.5.1/30` directly into OSPF Area 0 cleanly?,switchport trunk vlan 1,network 10.0.0.0 0.255.255.255,`network 10.5.5.0 0.0.0.3 area 0` (or interface `ip ospf 1 area 0`),ip route 10.5.5.0,60,3
+Which IOS command enables OSPF directly on an interface without calculating inverse wildcard masks?,router-id area 0,ip ospf 1 area 0 (in interface configuration mode),passive-interface area 0,auto-cost area 0,60,2
+Compute OSPF cost on a `1000 Mbps` (1 Gbps) port with `reference-bandwidth 100000`.,10,1,1000,100,60,4
+"In `lookup_longest_prefix('10.20.3.4', ...)`, static `0.0.0.0/0(AD 1)` vs OSPF `10.20/16(110)` picks?",Tie,None,10.20.0.0/16 (prefixlen 16 beats default 0),0.0.0.0/0 (AD 1 beats 110),60,3
+"Compute shortest OSPF path cost `A->C` when `A->B=4`, `B->C=3`, and `A->C=12` using `shortest_path_ospf`.",4,7 (`A->B->C`),3,12,60,2
+Inspect `check_ospf_adjacency` when R1 uses `hello=10` and R2 uses `hello=30` (all else equal).,duplicate_router_id,mismatches=['hello_sec'],full_adjacency=True,mismatches=['mtu'],60,2
+"Which IOS command verifies exact OSPF cost, Hello/Dead timers, DR/BDR, and area on `Gi0/0`?",show etherchannel,show interfaces trunk,show ip ospf interface Gi0/0,show arp,60,3
+Which IOS command configures a static `/24` branch route `192.168.50.0/24` via next-hop `10.1.1.2`?,ip route 192.168.50.0 255.255.255.0 10.1.1.2,ip route 192.168.50.0 0.0.0.255 10.1.1.2,route add 192.168.50.0,network 192.168.50.0,60,1
+"In Bash `test_bash_sh`, `audit_ospf_router_config` validates a text config file. Why does it fail without `router-id`?",Syntax error,Dynamic RIDs shift unpredictably across reboots when IP interfaces change,Disables SSH,Breaks VLANs,60,2
+Which command resets an active OSPF process cleanly after setting a new explicit `router-id`?,no ip routing,shutdown,clear ip ospf process,reload now,60,3
+OSPF neighbors R1 and R2 oscillate continuously between `EXSTART` and `DOWN` across an IPsec tunnel. Inspect interfaces!,Loopback missing,Wrong static DNS,IPsec tunnel shrank R2 MTU to 1400 stalling DBD packets (`MTU mismatch`),ECMP full,60,3
+"Config has `network 10.10.1.0 0.0.0.255 area 0`, yet `Gi0/1` (`10.10.2.1/24`) stays absent from OSPF. Why?",MTU 1500 failed,Area 0 blocks `.2`,AD too high,3rd-octet mismatch misses `10.10.2.0`; use exact wildcard or intf mode,60,4
+"R1 learns `172.16.40.0/24` via OSPF, yet an intern adds `ip route 172.16.40.0 255.255.255.0 Null0` (AD 1). Result?",Identical `/24` prefix ties to Static AD 1 over OSPF AD 110 -> blackhole!,OSPF ignores Null0,Only slows traffic,Routes over LTE,60,1
+Primary ISP recovers yet packets stick on backup static route configured with default `AD 1`. Why?,Missing loopback,LTE is faster,AD 1 beats OSPF AD 110 so floating static stays active post-recovery,DNS cached,60,3
+"An OSPF router drops incoming packets on a Loopback-less router after `Gi0/0` goes down, changing its dynamic RID. Why?",Ethernet cable fault,HSRP shifted,RAM expired,"Dynamic physical RID flipped when interface dropped, resetting peers",60,4
+Why does setting `ip ospf network point-to-point` on a dedicated two-router fiber link speed up OSPF convergence?,Doubles RefBW,Enables RIP,Disables Area 0,Skips needless 40s DR/BDR wait on dedicated 2-router point links,60,4
+Trace `lookup_longest_prefix` with an empty/non-matching `routes` list (no `0.0.0.0/0` default). Outcome?,Floods all ports,Translates NAT,Picks random route,Returns `None` — router drops packet and replies ICMP Unreachable,60,4
+Edge R1 sets `default-information originate always` even after its own ISP link fails. Risk?,Fixes DNS,Speeds up internet,Standard practice everywhere,`always` attracts all campus internet traffic into R1's dead link,60,4
+Why do security teams audit `show ip route` for unexpected `/32` or `/25` overrides in SOC monitoring?,Hyper-specific injected routes hijack flows past firewalls via LPM,/32 routes crash switches,OSPF forbids /25,Static uses UDP,60,1
+R1 & R2 already elected R2 as DR. Now R3 boots on same LAN with priority `255`. Who is DR?,All crash,R1 wins,R2 remains DR (`non-preemptive` DR election) until R2 fails or OSPF resets!,R3 takes over immediately,60,3
+Design a high-availability campus core routing architecture linking two ISPs and 12 internal OSPF routers.,Static-only routes across 12 routers,Connect ISPs directly to workstations,"Area 0, RefBW 100k, explicit RID, passive-default, SHA auth, float backup",Leave passive off everywhere and use RIP,90,3
+Why pair `passive-interface default` alongside OSPF cryptographic neighbor auth?,Makes cables glow,Compresses LSAs,`passive` locks user LANs while `SHA` guards router transit trunks,Replaces firewall,90,3
+Why avoid unconditionally setting `default-information originate always` in dual-ISP OSPF?,Attracting flows during local ISP loss blackholes WAN; track health,Simpler config means higher uptime,Saves RAM,Always guarantees redundancy,90,1
+How do `shortest_path_ospf` and `check_ospf_adjacency` de-risk weekend cutovers?,Replaces BGP,Tests Ethernet voltage,Simulates failover paths cleanly and flags MTU/timer errors offline,Compiles C++,90,3
+Compare symmetric OSPF path costs against asymmetric paths through stateful inspection firewalls.,Firewalls disable OSPF,Stateful firewalls track nothing,Stateful firewalls drop asymmetric returns lacking initial SYN entry!,Asymmetric is always better,90,3
+Recommend the cleanest OSPF deployment checklist reducing copy-paste typos across 30 branch routers.,"Explicit RID, RefBW 100k, intf `ip ospf`, passive-default, SHA auth",Clear OSPF daily via cron,Dynamic RIDs and `/8` network statements,Leave default 100M RefBW,90,1
+Justify using `Null0` blackhole summary static routes cleanly at an enterprise perimeter.,Drops unallocated sub-blocks cleanly avoiding perimeter routing loops,Deletes customer traffic,Slows down switches,Breaks DNS,90,1
+Why must `lookup_longest_prefix` test binary CIDR containment rather than `.startswith()`?,IPv4 has letters,String prefix matches corrupt octets; bitwise CIDR check stays exact,Random choice works,Strings are faster,90,2
+How does `check_ospf_adjacency` guarantee fast fault isolation during emergency SOC/NOC bridges?,Deletes Area 0,Blocks SSH,"Isolates Area, Timer, Subnet, MTU & RID defects fast lowering MTTR",Reboots routers automatically,90,3
+Synthesize how Unit 08 Subnetting + Unit 09 VLANs + Unit 11 Routing form one cohesive enterprise network.,Subnetting disables OSPF,Clean VLSM blocks align 1:1 onto L2 VLANs and summarize cleanly in OSPF,MACs replace IPs,Routing replaces VLANs,90,2

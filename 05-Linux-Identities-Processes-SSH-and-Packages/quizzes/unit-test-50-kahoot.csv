@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+What command creates a new local Linux user account with a home directory?,chmod,usermod -L,groupdel,useradd -m,20,4
+Which column in `/etc/passwd` stores the numeric User ID (UID)?,Field 3,Field 7,Field 1,Field 5,20,1
+Which command elevates a single authorized command to root privileges while logging the user?,whoami,sudo,login,su,20,2
+Which command inspects live updating CPU and memory usage by process?,pwd,mkdir,top,ln,20,3
+What PID does the `systemd` init process hold on modern RHEL/Linux?,0,22,1,1000,20,3
+Which TCP port does OpenSSH listen on by default?,21,443,22,23,20,3
+Which command generates a new SSH public/private keypair?,ssh-keygen,sshd,ssh-copy-id,scp,20,1
+Which command displays RAM and swap totals in megabytes?,uname -a,du -sh,df -h,free -m,20,4
+Which directory holds user public SSH keys authorized for login?,~/.ssh/authorized_keys,/tmp/ssh,/etc/ssh/public,/var/ssh/keys,20,1
+Which RHEL command installs software packages from configured repos?,systemctl start,apt install,tar -xzf,dnf install,20,4
+Contrast `su -` and `sudo` in multi-admin server operations.,sudo disables root,su logs more detail,`su -` shares root password; `sudo` uses own password + logs cmds,Both require zero password,30,3
+Why are hashed passwords kept in `/etc/shadow` instead of `/etc/passwd`?,Hashes are too long for `/etc/passwd`,Shadow runs faster,`/etc/passwd` is read-only,Tools need `/etc/passwd` UID map while hiding hashes in `/etc/shadow`,30,4
+Contrast `systemctl reload sshd` and `systemctl restart sshd`.,Identical,reload reads config keeping active sessions; restart kills process,reload reboots Linux,restart skips config,30,2
+How does `kill -15` differ from `kill -9`?,Both reboot,-15 SIGTERM allows clean shutdown; -9 SIGKILL terminates immediately,-15 corrupts RAM,-9 asks politely,30,2
+Why does `df -h` report disk usage on a filesystem differently from `du -sh`?,df counts directories only,Deleted open files hold blocks until the process closes the file descriptor,Both count bytes identically,du measures RAM,30,2
+Explain why key-based SSH authentication resists brute-force attacks better than passwords.,Passwords cannot use ASCII,Keys work without TCP,Keys disable port 22,Keys carry high entropy and never transmit private bits on the wire,30,4
+Contrast `dnf` and `rpm` commands.,rpm connects online,Identical,dnf cannot uninstall,`dnf` resolves repo dependencies; `rpm` queries/checks local pkgs,30,4
+What is the purpose of `/etc/skel` during `useradd -m`?,Stores deleted users,Holds shadow hashes,Provides default dotfiles copied into new users' home folders,Caches DNS,30,3
+How does `nice` priority (range `-20` to `19`) affect CPU scheduling?,Negative crashes kernel,19 is highest priority,0 disables CPU,Lower nice (`-20`) gets higher CPU priority; `19` yields CPU,30,4
+Why verify Red Hat Web Console (`cockpit`) runs over HTTPS port 9090 only on admin subnets?,Cockpit requires port 21,Cockpit deletes SSH,Public admin UIs invite automated credential brute-force attacks,HTTP is faster,30,3
+Which command installs `wireshark-cli` via DNF without prompting yes/no?,dnf update,systemctl enable wireshark,dnf install -y wireshark-cli,rpm -e wireshark,60,3
+Which `chage` command forces user `dev1` to change their password at next login?,chage -l dev1,usermod -s dev1,passwd -u dev1,chage -d 0 dev1,60,4
+"If `ssh_cfg` disables root/password logins, uses pubkeys & MaxAuthTries 3, `audit_sshd_config` returns?",PERMIT_ROOT_LOGIN,"hardened=True, issues=[]",hardened=False,SyntaxError,60,2
+Which command moves a paused foreground job `[1]` to continue running in the background?,fg %1,kill -9 %1,bg %1,jobs -l,60,3
+Which command sets system static hostname to `sec-bastion.lab.local` permanently?,echo sec > /tmp/host,hostnamectl set-hostname sec-bastion.lab.local,ip link set,uname -n sec,60,2
+Which `ps` flags list all processes across users with full command lines and PIDs?,ps -ef (or ps aux),ps -q,ps -v,ps -0,60,1
+Which command deploys your Ed25519 public key safely to `ops@10.0.1.8`?,cat id_ed25519,scp ~/.ssh/id_ed25519 ops@10.0.1.8:/tmp,chmod 777 ~/.ssh,ssh-copy-id -i ~/.ssh/id_ed25519.pub ops@10.0.1.8,60,4
+Which command restarts `sshd` only after testing config validity?,killall sshd,reboot -f,rm /etc/ssh/sshd_config,sshd -t && systemctl reload sshd,60,4
+"What does `triage_high_cpu_processes([{'pid':1,'cpu_pct':92},{'pid':2,'cpu_pct':45}], 80.0)` return?",Only pid 2,Both,Empty list,Only pid 1,60,4
+Which `dnf` subcommand searches which package provides the `dig` command?,dnf remove dig,dnf provides '*/dig',dnf clean all,rpm -e dig,60,2
+An account `svc_api` appears in `audit_passwd_accounts` under `interactive_shell_users`. Why fix it?,Account lacks password,UID must be 0,Normal for daemons,Interactive shell lets exploited daemons spawn TTY shells easily,60,4
+A sysadmin runs `pkill -9 postgres` during maintenance and corrupts uncommitted transactions. Cause?,Disk was RAID 1,SIGKILL (-9) killed Postgres before flushing uncommitted WAL logs,Postgres ignores PID 1,SIGTERM broke DB,60,2
+Why does `nginx.service` appear under `failed_units` after changing its config port to 8080 with no error printed?,CPU too fast,Missing `.bashrc`,RAM too full,Port conflict or SELinux block; check `systemctl status`/journalctl,60,4
+"A file `/var/log/huge.log` was deleted with `rm`, yet `df -h` still shows disk 99% full. Diagnose!",Ext4 broke,du hides files,Cron recreated it,A running daemon still holds an open file descriptor to the deleted inode,60,4
+Why does SSH reject `drwx------ ~/.ssh` if `authorized_keys` is `-rw-rw-rw-` (`0666`)?,Port 22 blocked,Wrong hostname,StrictModes blocks group/world-writable `authorized_keys` (`0600`),Missing private key on server,60,3
+Why does `MaxAuthTries 3` in `sshd_config` mitigate online guessing even when keys are preferred?,Deletes `/etc/shadow`,Disconnects after 3 bad auth tries instead of endless probing,Disables `sudo`,Encrypts DNS,60,2
+An admin sets `sudo` rule `alice ALL=(ALL) /usr/bin/vim /etc/hosts`. What privilege risk exists?,Syntax error,No risk exists,Vim cannot open /etc/hosts,`sudo vim` allows `:!bash` escape directly into a root shell!,60,4
+Why does `audit_passwd_accounts` flag `backdoor:x:0:0::/tmp:/bin/sh` even though username isn't `root`?,Shell `/bin/sh` is deprecated,GID is missing,Home dir `/tmp` is invalid,"Kernel checks numeric UID `0`, not username string, for superuser access",60,4
+Why did `dnf install` fail offline on an air-gapped RHEL lab server?,Swap disabled,Internet repos unreachable; point repo `baseurl` to local ISO mirror,CPU lacks VT-x,DNF only works on Ubuntu,60,2
+A background job started over SSH dies the moment the technician's laptop sleeps. Fix?,Launch inside `tmux`/`screen` or with `nohup ... &` (or systemd unit),Use `chmod 777`,Disable SSH,Run `fg`,60,1
+Design a hardened OpenSSH bastion policy for a remote administration jump server.,Use Telnet + SSHv1,Share one SSH keypair across 10 admins,Allow root password login from anywhere,"Ed25519 keys, PermitRoot no, PasswordAuth no, MaxAuthTries 3, allowlist",90,4
+Why must every administrator have a personal account + `sudo` rather than sharing root credentials?,Disables `/etc/shadow`,Saves disk space,Faster typing,Enables individual audit trails and instant per-user revocation,90,4
+Select the safest way to let junior ops edit `/etc/app/settings.conf` with elevated rights.,Set `/etc/app` chmod 777,Grant `sudo vim`,Grant `sudoedit /etc/app/settings.conf` (unprivileged temp edit),Give root password,90,3
+"Evaluate disabling unused `systemd` network daemons (like `cups`, `avahi`, `telnet`) on a security server.",Slows server boot,Fills disk,Shrinks exposed listening ports and CVE attack surface cleanly,Breaks SSH keys,90,3
+Recommend a package hygiene cadence for production Linux hosts.,Compile random tarballs as root,Never patch production,"Track advisories, test staging, verify GPG keys, automate rollouts",Disable package verification,90,3
+Why inspect `rpm -Va` across system binaries during a suspected rootkit investigation?,Upgrades BIOS,Restarts kernel,"Spots altered hashes, sizes, or permissions on system binaries",Formats swap,90,3
+Compare `Nice` priority adjustment (`renice`) vs `kill -9` when a legitimate backup script slows a web server.,`renice +15` lowers backup CPU priority without killing the job,Unplug server,Delete `/var/log`,`kill -9` is always better,90,1
+How does `verify_linux_bastion` prove baseline compliance objectively?,"Unifies UID-0 check, SSH hardening & systemd status in one gate",Relies on admin promise,Checks hostname length only,Disables firewall,90,1
+Justify storing `/etc/hosts` static fallback entries for critical log/NTP servers in segmented labs.,Encrypts packets,Replaces all internet routing,Blocks ARP,Keeps critical NTP/syslog hosts reachable during internal DNS loss,90,4
+Synthesize how Unit 03 permissions + Unit 04 strict Bash + Unit 05 SSH/sudo interlock.,Only chmod matters,Only SSH matters,Each replaces the others,"POSIX modes, safe scripts & key-only `sudo` form layered host defense",90,4

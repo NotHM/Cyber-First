@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which IPv4 prefix is self-assigned when DHCP fails (`APIPA`)?,192.168.0.0/16,169.254.0.0/16,127.0.0.0/8,172.16.0.0/12,20,2
+Which range is NOT an RFC 1918 private IPv4 address block?,10.0.0.0/8,172.16.0.0/12,192.0.2.0/24,192.168.0.0/16,20,3
+How many bits are in an IPv6 address?,32 bits,128 bits,48 bits,64 bits,20,2
+Which IPv6 address represents the loopback host?,fe80::1,ff02::1,::1,2001::1,20,3
+"Which transport protocol guarantees ordered, acknowledged byte streams?",UDP,TCP,ARP,ICMP,20,2
+Which well-known port does HTTPS use by default?,22,80,443,53,20,3
+Which well-known port does DNS use?,123,67,22,53,20,4
+How does `traceroute` discover each intermediate router hop?,Connects via SSH,Pings 255.255.255.255,Reads ARP table,"Sends packets with TTL incrementing 1, 2, 3...",30,4
+What does `NAS` deliver compared with `SAN`?,Identical,NAS lacks Ethernet,File-level shares (SMB/NFS) vs SAN block-level disks (iSCSI/FC),SAN only stores audio,30,3
+What range defines IANA Well-Known (System) ports?,1–100,0–1023,1024–49151,49152–65535,20,2
+Why must VLSM allocations sort subnet host needs largest-first?,Makes masks decimal,Required by Ethernet cables,Prevents unaligned overlap and minimizes wasted blocks,Speeds up ARP,30,3
+Which IPv6 prefix identifies non-routable Link-Local interface addresses?,fc00::/7,2000::/3,ff00::/8,fe80::/10,20,4
+What stops Layer 3 IPv4 packets from looping forever around misconfigured routers?,TTL (Time-to-Live) counter,Subnet mask,TCP port,MAC table,30,1
+Which protocol must replace Telnet (port 23) and FTP (port 21) on hardened networks?,HTTP & DNS,ICMP,SSH & SFTP (port 22),SNMPv1 & TFTP,30,3

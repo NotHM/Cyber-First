@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Compute network & broadcast addresses for `192.168.10.99/26`.,.0 and .255,.65 and .126,.96 and .111,.64 and .127,60,4
+How many usable host IPs exist inside a `/27` IPv4 subnet?,30,14,62,126,60,1
+"Allocate VLSM from `10.20.0.0/24` for `LAN_A (100)`, `LAN_B (25)`, `WAN (2)`. Result?","/26 (.0), /26 (.64), /28 (.128)","/25 (.0), /27 (.128), /30 (.160)","/30 (.0), /27 (.4), /25 (.36)","/24, /25, /26",60,2
+Compress `2001:0db8:0000:0000:0000:0042:0000:0001` validly.,2001::db8:42:0:1,2001:db8::42:0:1,2001:db8:0:0:0:42::1,2001:db8::42::1,60,2
+What does `compute_ipv4_subnet('172.16.4.15/28')['wildcard']` return?,0.0.0.31,0.0.0.255,0.0.0.15,255.255.255.240,60,3
+"A workstation gets `169.254.99.4`, can ping `127.0.0.1`, and cannot reach the router. Diagnose!",TCP port 443 blocked,DHCP server unreachable / failed DORA (APIPA fallback),Nic driver broken,Wrong DNS TXT,60,2
+User can `ping 8.8.8.8` cleanly but browsing `example.com` fails! Which layer/service failed?,Default gateway missing,DNS name resolution (L7),VLAN mismatch,Physical cable,60,2
+Why is `192.168.10.64/26` rejected when configuring a PC's static IP?,Used by IPv6,Outside RFC 1918,Reserved for DNS,"It is the Network ID (all host bits = 0), not a usable host",60,4
+Inspect `2001:db8::1::5`. Why is this IPv6 notation illegal?,db8 invalid hex,Missing subnet mask,Too short,`::` may appear ONCE per address; double usage is ambiguous,60,4
+"Why does `design_small_campus(..., [22, 443, 23])` flag `hardened=False`?",Port 22 must close,Port 443 insecure,Too few ports,Port 23 (Telnet) exposes cleartext terminal sessions,60,4
+Defend using `/31` (`RFC 3021`) instead of `/30` on point-to-point router fiber links.,Allows 6 hosts,Enables broadcasts,Works without routers,Doubles address efficiency (0 wasted IPs per link vs 50% waste on /30),90,4
+"Choose TCP vs UDP for live encrypted hospital patient telemetry vs voice calls, justifying each.",TCP for everything,ICMP for both,UDP for bank transfers,UDP for low-latency voice/video; TCP for reliable files and TLS,90,4
+A company connects internal database servers directly to public IPv4 without RFC 1918 + firewall/NAT. Critique.,Improves DNS,Saves electricity,Exposes internal DB straight to internet scanners; keep on RFC 1918,Recommended by CCNA,90,3
+Why test `ping 127.0.0.1` -> `ping <gateway>` -> `ping <remote IP>` -> `nslookup <domain>` in exact order?,nslookup fixes cables,Pinging Google tests NIC driver first,Random order works same,Separates NIC stack -> LAN gateway -> WAN -> DNS deterministically,90,4

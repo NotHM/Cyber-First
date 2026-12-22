@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which software category manages hardware resources and schedules processes?,Spreadsheet,Web browser,Operating System,Compiler,20,3
+Which hypervisor runs inside an existing Windows or macOS desktop?,Firmware ROM,Type-2,Bare-metal BIOS,Type-1,20,2
+Which Windows command-line utility launches PowerShell or CMD management?,Terminal / cmd.exe,Paint,Notepad,Defrag GUI,20,1
+Which Apple OS powers iPhones and iPads (iPadOS)?,Linux,iOS,macOS,watchOS,20,2
+"Which backup rule requires 3 copies, 2 media types, and 1 offsite?",1-2-3,5-3-1,80-20,3-2-1,20,4
+Which type of software license grants source access while requiring shared modifications?,Freeware,Copyleft (GPL),Shareware,Proprietary,20,2
+What stores structured rows and columns linked by keys?,JPEG image,Relational database,Flat text log,Swap file,20,2
+Which Windows feature encrypts disks using a TPM chip?,BitLocker,Device Manager,Task Manager,Defender SmartScreen,20,1
+What does VDI stand for in enterprise virtualization?,Vendor Data Input,Volatile Disk Index,Video Display Interface,Virtual Desktop Infrastructure,20,4
+Which Linux utility displays kernel release and architecture (`uname -r`)?,ping,uname,fdisk,tar,20,2
+Contrast workstation OSes and server OSes.,Servers cannot run Linux,Workstations never use GUIs,Servers omit multi-user services,"Servers optimize for headless uptime, roles, and higher RAM",30,4
+Why must HostOS retain dedicated RAM when running Type-2 VMs?,VMs cannot use >2GB,RAM converts to SSD,GuestOS shares CPU cache only,HostOS kernel & hypervisor need memory to schedule guests,30,4
+How does MIT licensing differ from GPL-3.0 for startups?,GPL bans open source,MIT bans commercial sales,Both require source disclosure,MIT lets startups ship proprietary closed binaries,30,4
+Why is a relational SQL database preferred over a CSV file for 1M host audit records?,"CSV lacks indexing, ACID integrity, and concurrent locking",CSV cannot hold text,SQL stores audio files,SQL runs without RAM,30,1
+Why disable System Restore during malware cleanup?,To purge cached malware restore points before creating clean ones,To speed up BIOS,To enable RDP,To preserve infected restore snapshots forever,30,1
+How does cloud IaaS differ from SaaS?,SaaS requires bare-metal racks,They are identical,IaaS gives VMs/networks you patch; SaaS delivers a ready web app,IaaS runs only locally,30,3
+Why run daily laptops as standard users rather than local Administrators?,Disables Wi-Fi,Doubles battery size,Standard users cannot print,Prevents silent malware installation into system directories,30,4
+What does `sqlite3.connect(':memory:')` achieve in automated tests?,Creates fast isolated RAM database per test run,Writes permanent database to /etc,Bypasses Python types,Connects to internet SQL,30,1
+Why does macOS use APFS instead of legacy HFS+?,Supports only 4GB files,Runs Windows EXEs,Removes permissions,"Native snapshots, encryption, and SSD wear optimization",30,4
+How do hardware virtualization extensions (Intel VT-x / AMD-V) help VMs?,Add extra Ethernet ports,Double PSU wattage,Replace RAM,Allow near-native guest CPU execution without binary translation overhead,30,4
+A Type-1 host has 64 GB RAM (4 GB reserved). Can two 16 GB VMs and three 8 GB VMs run?,Only 1 VM fits,Need 128 GB,No (exceeds 60 GB),Yes (56 GB <= 60 GB),60,4
+"Given host_ram=32, reserve=4, per_vm=6, maximum full VMs?",4,3,6,5,60,1
+Which SQL query securely lists hosts with patch_level < ? ordered alphabetically?,SELECT * FROM hosts WHERE patch_level = 0,DROP TABLE hosts,SELECT hostname FROM hosts WHERE patch_level < ? ORDER BY hostname ASC,SELECT os FROM hosts,60,3
+"Classify OS roles: ESXi, RHEL, Android.","Embedded, Mobile, Server","Hypervisor, Server, Mobile","Mobile, Desktop, Embedded","Server, Hypervisor, Desktop",60,2
+"A workstation has disk_encryption=True, firewall=True, updates=False, least_priv=True, mfa=True. Score?",75,60,90,80,60,4
+"What does `extract_os_id` output for `ID=""ubuntu""`?",Error,ubuntu,ID=ubuntu,"""ubuntu""",60,2
+"In `allocate_vm_resources`, what is the vCPU ceiling for 8 physical cores (2:1 ratio)?",12,8,32,16,60,4
+Which backup setup satisfies `verify_backup_321`?,"copies=2, media=2, offsite=1","copies=3, media=2, offsite=1","copies=4, media=2, offsite=0","copies=3, media=1, offsite=1",60,2
+"If a software tool uses Apache-2.0 dependency inside a proprietary product, is disclosure required?","Yes, like GPL-3.0","No, Apache-2.0 is permissive",Only on mobile,Only on Linux,60,2
+What is the first command to check active Linux kernel version?,fdisk -l,chmod 777,uname -r,lsusb,60,3
+"Why does `allocate_vm_resources(16, 4, [{'ram_gb': 8, 'vcpus': 2}, {'ram_gb': 8, 'vcpus': 2}])` return fits=False?",RAM must be odd,vCPUs exceed 8,16 GB requested > 12 GB usable after 4 GB HostOS reserve,Guests need 16 cores,60,3
+An attacker passes `'0 OR 1=1'` to a patch-audit form. Why does parameterized SQL stay safe?,Bound parameters never execute as SQL operators,OR is invalid in SQLite,SQLite strips spaces,Python auto-hashes integers,60,1
+Why does `audit_lab_fleet` separate `vm_ok` from `missing_controls`?,Saves 1 KB RAM,Skips backups,Diagnoses hardware capacity vs security posture independently,Avoids SQLite,60,3
+A workstation has daily System Restore snapshots on C:\ and no external drive. A crypto worm hits. Result?,TPM recovers files,CPU restores C:\,C:\ snapshots get encrypted or deleted by malware,Snapshots recover cleanly,60,3
+Why is running VM hypervisor labs in isolated host-only networks safer for malware study?,Makes CPU 10x faster,Disables disk writes,Prevents accidental worm spread onto school/campus LAN,Encrypts monitors,60,3
+Analyze why disabling automatic OS security updates increases long-term breach risk despite stability fears.,Updates slow down DDR5,Patches cost $1000 each,Disabling updates breaks USB,Unpatched public CVEs get weaponized rapidly via automated scanners,60,4
+A company's mobile fleet fails compliance because lost tablets expose unencrypted PDFs. Missing controls?,Printer drivers,RAID 5,MDM remote wipe + full-disk encryption + screen PIN,RGB monitors,60,3
+"During CompTIA's 7-step malware removal, why educate the end user at Step 7?",Installs drivers,Deletes RAM,Required by BIOS,Stops the same phishing/USB behavior from re-infecting tomorrow,60,4
+"Why does `evaluate_license_compliance('GPL-3.0', True)` return allowed=False?",GPL requires Windows,GPL bans open source,Proprietary closed distribution conflicts with GPL copyleft obligations,Python forbids GPL,60,3
+A hypervisor host logs frequent guest reboots and host OOM killer messages. Diagnose.,Host RAM overcommitted without leaving HostOS reserve,Wrong keyboard layout,Ethernet cable too short,Monitor refresh too high,60,1
+Architect a resilient 2-VM cyber-lab host using 32 GB RAM for safe forensics.,"Give each VM 16 GB, bridge directly to school Wi-Fi",Disable host firewall,"Give HostOS 8GB, 12GB per VM, host-only VLAN, offline 3-2-1 backup",Run all tools as root on bare metal,90,3
+Justify choosing Linux Server over Desktop OS for a 24/7 headless SIEM collector.,Linux Desktop lacks TCP,GUI is required for syslog,"Smaller attack surface, zero GUI overhead, remote SSH/CLI automation",Desktop OS has more licenses,90,3
+A startup must choose between embedding a GPL-3.0 or MIT packet parser into a proprietary firewall appliance.,Use FAT32,Pick MIT to comply cleanly without copyleft disclosure conflict,Strip copyright headers,Pick GPL-3.0 and hide source,90,2
+Defend using BitLocker + TPM + Standard User Accounts + Auto-Updates together as defense in depth.,Eliminates backups,Reduces PSU watts,Controls layer: disk crypto stops theft; patches/IAM block remote,One control alone is sufficient,90,3
+Design a 3-2-1 backup scheme for a 500 GB student forensics lab.,Copy C:\ to D:\ partition on same disk,Rely on RAID 1 alone,3 USB sticks on one desk,Primary SSD + NAS snapshot + encrypted air-gapped offsite drive,90,4
+Evaluate replacing manual spreadsheet host tracking with SQLite + parameterized Python queries.,CSVs run SQL natively,SQLite prevents hardware fires,"Eliminates concurrent corruption, enforces types, and scales cleanly",Spreadsheets are immune to typos,90,3
+An exec proposes turning off host firewalls inside the office LAN to 'simplify troubleshooting'. Critique.,Dangerous: allows lateral movement once any laptop is compromised,Firewalls break DNS,Great idea for speed,Only risky on macOS,90,1
+Which evidence proves an endpoint meets baseline before network admission?,RAID 0 disk,Colorful wallpaper,"Disk encryption, active firewall, current patches, standard user",Three open browser tabs,90,3
+Recommend an OS deployment strategy for 30 identical classroom cyber workstations.,Install manually by hand one by one,Share one admin password,Golden image + automated MDM provisioning + standard user accounts,Boot from public USB,90,3
+Why does `score_endpoint_hardening` weight all 5 core controls explicitly rather than trusting self-report?,Python forces 5 items,Self-reports are encrypted,Strings run slower,Automated audits detect missing controls (e.g. off MFA) rapidly,90,4

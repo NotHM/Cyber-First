@@ -1,0 +1,14 @@
+# Archived Reference Documents & Coverage Audit
+
+This folder preserves the three primary blueprint PDFs used to architect **Cyber-First (`Units 01–16` · `80` Lessons)**:
+
+1. [`26-27ITSecuritySS.pdf`](./26-27ITSecuritySS.pdf) — **2-Year High School CTE IT Security (`11.1999.00`) Scope & Sequence** spanning CompTIA ITF+ (`FC0-U61`), CompTIA A+ (`220-1101/1102`), Red Hat System Administration I & II (`RH124`/`RH134` -> `RHCSA EX200`), Cisco CCNA v7 (`ITN`, `SRWE`, `ENSA` -> `200-301`), CompTIA Security+ (`SY0-601` + modernized `SY0-701` crosswalk), EC-Council Ethical Hacking Essentials (`112-52` + NICE KSAs), ADE Network Security standards (`15.1200.30.x`), Professional Skills, Math/ELA standards, and CTSO competitions.
+2. [`cyber-security.pdf`](./cyber-security.pdf) — **`roadmap.sh` Cyber Security Roadmap** spanning Fundamental IT Skills, OS (Windows/Linux/macOS), Networking & Subnetting, Virtualization, Troubleshooting Tools, Auth Methodologies (`Kerberos`/`RADIUS`/`LDAP`/`SSO`/Certs), Security Skills (Zero Trust, Defense in Depth, Threat Hunting, Forensics, Reverse Engineering, Pen Testing RoE, Kill Chain, MFA, IDS/IPS, OWASP Top 10), IR & Discovery Tools (`nmap`, `wireshark`, `tcpdump`, `dig`, `dd`, `autopsy`, `memdump`, `FTK Imager`), Cryptography/PKI, Frameworks (`ATT&CK`, `Diamond Model`), Standards (`ISO`, `NIST`, `RMF`, `CIS`, `CSF`), `SIEM`/`SOAR`, `LOLBAS`/`GTFOBins`/`WADCOMS`, Hardening, Wireless (`WPA3`/`EAP`), Incident Response (`PICERL`), OSINT (`VirusTotal`/`urlscan`/`any.run`/`WHOIS`), Attack Taxonomies, Cloud Security (`SaaS/PaaS/IaaS`, `IaC`, `Serverless`, `AWS/GCP/Azure`, `S3`), Programming, CTFs, and Certifications.
+3. [`shell-bash.pdf`](./shell-bash.pdf) — **`roadmap.sh` Shell / Bash Roadmap** spanning Shells, CLI Fundamentals, File Permissions (`rwx`/`chmod`/`chown`/`chgrp`), Redirects & Pipelines, Text Processing (`grep`/`sed`/`awk`/`cut`/`tr`/`sort`/`uniq`/`wc`), Wildcards, Editors (`nano`/`vim`), Bash Scripting (Anatomy, Variables, Arrays/Associative Arrays, `printf`/Heredocs, Operators, Positional Args, Exit Codes, String Manipulation, Conditionals, Loops, Functions, Regex BRE/ERE, `set -euo pipefail`, `trap`, `set -x`, `bash -n`, `shellcheck`), and System Administration (`ps`/`top`/`jobs`, `apt`/`dnf`/`brew`, `ping`/`curl`/`ssh`/`scp`/`rsync`/`ss`/`ip`, `tar`/`gzip`/`zip`, `cron`/`at`/`systemd` timers).
+
+> **District Independence Note:** While [`26-27ITSecuritySS.pdf`](./26-27ITSecuritySS.pdf) is archived verbatim as a reference artifact, all **Cyber-First** instructional materials strip district-specific branding and commercial courseware lock-in in compliance with [`STANDARDS.md`](../../STANDARDS.md) and [`AGENTS.md`](../../AGENTS.md).
+
+Verify 100% deterministic coverage across all three blueprints at any time:
+```bash
+python3 tools/verify_course_coverage.py --all --strict
+```

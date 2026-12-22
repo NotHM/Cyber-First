@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Check `audit_switch_port_hardening` on access port `Fa0/1` with `dhcp_trusted=True`.,Err-disabled by HSRP,Compliant access port,Ignores uplinks,Flagged as noncompliant because access port has `dhcp_trusted=True`,60,4
+`detect_wireless_threats` sees `CorpWiFi` from BSSID `DE:AD:BE:00:00:01` (`trusted=['AA:BB:CC']`). Output?,Ignores SSID,Flags WPA3,Flags `EVIL_TWIN:DE:AD:BE:00:00:01`,Clean AP,60,3
+"Given R1 `{prio:100, ip:10.0.1.2}` and R2 `{prio:100, ip:10.0.1.9}`, what does `select_hsrp_active_router` return?",Load shared 50/50,R2 (highest IPv4 tiebreak),None,R1,60,2
+Clients in VLAN 20 pull `169.254.x.x` when central DHCP sits in VLAN 100. Why?,PortFast broken,VLAN 20 gateway lacks `ip helper-address` so DHCP Discover drops,Switches lack LACP,Subnet mask wrong,60,2
+"After swapping R1 priority from `100` to `150`, R2 (priority `110`) STILL stays Active HSRP gateway! Missing command?",ip routing,ip helper-address,standby 1 preempt on R1,no shutdown,60,3
+"You enable `ip arp inspection vlan 10`, and static-IP printer `10.10.0.50` goes dark. Fix?",Disable DAI globally,Reboot firewall,Set printer access port dhcp_trusted,Create static ARP ACL for printer IP->MAC as `arp inspection filter`,60,4
+Why must `ip dhcp snooping` be deployed BEFORE activating Dynamic ARP Inspection?,DAI compares ARP packets against the DHCP Snooping IP-to-MAC binding table,DAI uses DNS,DHCP Snooping assigns MACs,Port Security breaks,60,1
+Which Bash condition passes `audit_wlan_profile` inside `lab.sh`?,File contains `WPA2`,File contains BOTH exact `security=WPA3-SAE` AND `wps=disabled` lines,File has `wps=enabled`,Empty profile,60,2
+Why does WPA3-SAE defeat offline GPU password cracking of captured Wi-Fi handshakes?,WPA3 hides SSIDs only,WPA3 removes Wi-Fi encryption,"SAE gives 1 live guess per handshake, preventing offline brute-forcing",WPA3 uses WEP,60,3
+"With `port-security max 1` (`shutdown`) sticky, someone attaches a hub + 2 extra phones. Result?",All 3 work,Only phone works,DHCP assigns root,Second MAC triggers violation -> port shuts down (`err-disabled`),60,4
+Why do enterprise offices deploy `WPA3-Enterprise (802.1X + RADIUS)` instead of sharing one company PSK?,Per-user credentials/certs let admins revoke 1 user cleanly anytime,802.1X needs no APs,RADIUS hides ports,PSK is slower Wi-Fi Mbps,90,1
+A NOC switches `HSRP` to `GLBP` on a heavily loaded user floor. What benefit appears?,Encrypts DHCP,Multiple routers forward client traffic via separate virtual MACs,Reduces switch ports,Eliminates VLANs,90,2
+Critique trying to hide a sensitive corp WLAN purely by turning off SSID broadcasting (`Hidden SSID`).,Stops Evil Twins,Hidden SSIDs use AES-512,Client devices probe hidden SSID names in cleartext frames automatically,Improves RSSI,90,3
+"Choose the full edge defense stopping CAM flood, DHCP spoof, ARP MITM & rogue APs.",Disable ARP globally,Use static hubs,Open ports + default VLAN 1 + WEP,Port Security + DHCP Snooping + DAI + BPDU Guard + WPA3-SAE/PMF + WLC,90,4

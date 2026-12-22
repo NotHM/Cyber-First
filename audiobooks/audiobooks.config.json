@@ -1,0 +1,46 @@
+{
+  "title": "Cyber-First Spoken-Word Audiobook Series",
+  "author": "Cyber-First Open Curriculum",
+  "volumes": [
+    {
+      "volume": 1,
+      "title": "Volume 1: Computing Hardware, Operating Systems & Shell/Bash Foundations",
+      "units": [
+        { "unit": "01", "title": "Ep 01: Bits, Watts, ESD Wrist Straps & Surviving Your First Server Build", "script": "01-Computing-Foundations-Hardware-and-Safety/audiobook/unit-01-audiobook-script.md" },
+        { "unit": "02", "title": "Ep 02: Operating Systems, Hypervisors & Locking Down Endpoints", "script": "02-Operating-Systems-Virtualization-and-Hardening/audiobook/unit-02-audiobook-script.md" },
+        { "unit": "03", "title": "Ep 03: Taming the Terminal: Permissions, Pipes & Text Detective Work", "script": "03-Shell-Bash-Navigation-Permissions-and-Pipes/audiobook/unit-03-audiobook-script.md" },
+        { "unit": "04", "title": "Ep 04: Automating Defense in Bash Without Deleting Your Home Folder", "script": "04-Bash-Scripting-Regex-and-Security-Hygiene/audiobook/unit-04-audiobook-script.md" }
+      ]
+    },
+    {
+      "volume": 2,
+      "title": "Volume 2: Red Hat Linux Administration & CCNA Networking Foundations",
+      "units": [
+        { "unit": "05", "title": "Ep 05: Linux Identities, Systemd Daemons & Passwordless Ed25519 SSH", "script": "05-Linux-Identities-Processes-SSH-and-Packages/audiobook/unit-05-audiobook-script.md" },
+        { "unit": "06", "title": "Ep 06: SELinux Enforcing, Journald Timelines, Firewalld & Rootless Containers", "script": "06-Linux-Automation-Logs-SELinux-and-Containers/audiobook/unit-06-audiobook-script.md" },
+        { "unit": "07", "title": "Ep 07: Walking the OSI Stack: Fiber, Ethernet CAM Tables & ARP", "script": "07-Network-Models-Physical-and-Ethernet-Switching/audiobook/unit-07-audiobook-script.md" },
+        { "unit": "08", "title": "Ep 08: Slicing IPv4 with VLSM, IPv6 SLAAC & Transport Ports", "script": "08-IPv4-VLSM-IPv6-Transport-and-Applications/audiobook/unit-08-audiobook-script.md" }
+      ]
+    },
+    {
+      "volume": 3,
+      "title": "Volume 3: Enterprise Switching, Routing, Wireless & Perimeter Security",
+      "units": [
+        { "unit": "09", "title": "Ep 09: 802.1Q VLANs, Stopping Broadcast Storms with STP & EtherChannel", "script": "09-Switched-Networks-VLANs-STP-and-EtherChannel/audiobook/unit-09-audiobook-script.md" },
+        { "unit": "10", "title": "Ep 10: Stopping Rogue DHCP, Switch Port Security & WPA3 Wireless Defense", "script": "10-Dynamic-Addressing-LAN-Security-and-WLANs/audiobook/unit-10-audiobook-script.md" },
+        { "unit": "11", "title": "Ep 11: Longest-Prefix Routing, Floating Static Routes & Single-Area OSPFv2", "script": "11-Routing-Static-Default-and-Single-Area-OSPFv2/audiobook/unit-11-audiobook-script.md" },
+        { "unit": "12", "title": "Ep 12: DMZ Firewalls, First-Match ACL Traps, NAT, IPsec & Network APIs", "script": "12-Perimeter-Security-ACLs-NAT-VPNs-and-Automation/audiobook/unit-12-audiobook-script.md" }
+      ]
+    },
+    {
+      "volume": 4,
+      "title": "Volume 4: Zero Trust, SecOps Forensics, Ethical Hacking & GRC Capstone",
+      "units": [
+        { "unit": "13", "title": "Ep 13: OSINT, Zero Trust Identities, Salted Hashes & PKI Trust Chains", "script": "13-Security-Architecture-IAM-Zero-Trust-and-PKI/audiobook/unit-13-audiobook-script.md" },
+        { "unit": "14", "title": "Ep 14: SIEM Correlation, OWASP Top 10, Cloud S3 & PICERL Incident Response", "script": "14-SecOps-AppSec-Cloud-SIEM-and-Incident-Response/audiobook/unit-14-audiobook-script.md" },
+        { "unit": "15", "title": "Ep 15: Rules of Engagement, CVSS Triage, GTFOBins & Ethical Pentesting", "script": "15-Ethical-Hacking-Pentesting-and-Vuln-Management/audiobook/unit-15-audiobook-script.md" },
+        { "unit": "16", "title": "Ep 16: Quantitative Risk, NIST/ISO Compliance, CTFs & Your Cyber Career", "script": "16-Risk-Governance-Compliance-and-Capstone/audiobook/unit-16-audiobook-script.md" }
+      ]
+    }
+  ]
+}

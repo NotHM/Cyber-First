@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which file stores salted Linux password hashes accessible only to root?,/etc/passwd,/etc/shadow,/etc/group,/etc/skel,20,2
+Which command adds user `ops` to `wheel` without overwriting existing groups?,chown wheel ops,usermod -G wheel ops,groupadd ops,usermod -aG wheel ops,20,4
+Which SSH algorithm is preferred over legacy RSA-1024 for new keypairs?,Ed25519,DSA,RC4,DES,20,1
+Which command enables AND immediately starts `nginx.service` under systemd?,systemctl start nginx,systemctl mask nginx,systemctl enable --now nginx,systemctl reload nginx,20,3
+Why should `/etc/sudoers` ALWAYS be edited using `visudo`?,Runs syntax checks before saving to prevent lockout,Encrypts /etc/sudoers,Deletes root password,Restarts sshd,30,1
+Which signal requests graceful process shutdown before resorting to SIGKILL (-9)?,SIGSTOP (19),SIGINT (2),SIGHUP (1),SIGTERM (15),20,4
+Which NetworkManager CLI tool configures persistent NIC IPs on RHEL?,nmcli,tracert,ipconfig,arp,20,1
+What does `df -h` measure?,CPU clock speed,Directory line counts,Open TCP sockets,Mounted filesystem disk usage and free space,20,4
+Which shell blocks interactive SSH/console logins for service accounts?,/bin/zsh,/bin/bash,/bin/sh,/sbin/nologin,20,4
+Why disable direct `PermitRootLogin` in OpenSSH?,Increases SSH speed,Forces named user attribution via sudo and stops brute-force on 'root',Breaks SCP,Disables port 22,30,2
+Which command keeps a background script running after you close your SSH terminal?,fg,nohup cmd &,kill -9,exit,30,2
+Which package tool installs RPM packages and resolves repository dependencies on RHEL?,dpkg,brew,apt-get,dnf,20,4
+What permission mode must `~/.ssh/authorized_keys` have for strict SSH key login?,0644,0600,0444,0777,20,2
+Which command checks installed RPM file integrity against package checksums?,uptime,systemctl status,dnf list pkg,rpm -V pkg,30,4

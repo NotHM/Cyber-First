@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+A campus warehouse sits 320 meters away across electrical switchgear. Which cable must you specify?,Multi-Mode Fiber (MMF),Cat6a UTP,Cat5,USB-C,60,1
+Compute redundant links required for a 6-router full mesh (`n*(n-1)/2`).,18,15,12,30,60,2
+Host A (`Gi0/1`) sends to unknown MAC `BB:BB`; B replies from `Gi0/2`. Switch actions?,ROUTE then DROP,FLOOD_EXCEPT:Gi0/1 then FORWARD:Gi0/1,DROP then FLOOD,FORWARD:Gi0/2 then DROP,60,2
+What does `extract_mac_oui('aa:1b:2c:99:88:77')` return?,AA1B,99:88:77,AA:1B:2C,aa:1b:2c,60,3
+Inspect ARP table: `10.0.0.1 -> 00:11:22:33:44:55` and `10.0.0.1 -> DE:AD:BE:EF:00:01`. What attack is active?,RAID failure,SQL Injection,DDoS flood,ARP Cache Poisoning / MITM,60,4
+Why did `simulate_cam_switch` output `DROP_SAME_PORT:Gi0/1` when src & dst MACs both live on `Gi0/1`?,MAC is broadcast,"Destination shares the same `Gi0/1` segment, avoiding duplicate echoes",CRC error,Switch crashed,60,2
+A workstation link shows high late collisions and 10% packet loss at 100 Mbps while switch reads full-duplex. Cause?,SELinux Enforcing,Duplex mismatch (PC half-duplex vs switch full-duplex),Wrong IPv6 prefix,Bad DNS server,60,2
+Why do fiber optics completely resist EMI near elevators and high-voltage conduits?,Fiber runs at 1000V,Fiber uses UDP,"Fiber uses photons in glass, immune to electromagnetic interference",Fiber uses thicker copper,60,3
+"In `map_osi_layer`, why do Layers 5, 6, and 7 all map to TCP/IP `Application`?",TCP/IP merges OSI Session & Presentation into the Application layer,TCP/IP drops encryption,Switches handle L6,Layers 5-7 are unused,60,1
+"A technician plugs two buildings 2,500 meters apart using Multi-Mode Fiber and sees zero link light. Fix?",Swap optics/cabling to Single-Mode Fiber (SMF) rated for > 2 km,Switch to Cat6,Run ARP,Change hostname,60,1
+Defend placing `service password-encryption` + `enable secret` + `transport input ssh` in basic switch configs.,Doubles UTP distance,Disables CAM table,Speeds up switching ASICs,Stops cleartext passwords in `running-config` and Telnet sniffing,90,4
+Compare Ethernet broadcast flooding when 500 PCs sit on one flat hub/switch vs segmented VLANs.,Flat domains block ARP,VLANs remove MACs,Flat LAN floods every ARP/DHCP broadcast to all 500 hosts constantly,Hubs isolate broadcasts,90,3
+Why can an attacker on an unprotected access switch port eavesdrop on the entire VLAN using ARP spoofing?,Switches encrypt ARP,Ethernet uses L3 routers only,CAT6 leaks photons,Switches accept forged ARP claims blindly unless DAI is enabled,90,4
+"Evaluate `analyze_l2_segment` combining cable check, CAM floods, and ARP conflicts into one telemetry script.",Compiles C++,"Correlates physical link state, CAM learning, and ARP spoofing fast",Replaces hardware switches,Routes BGP,90,2

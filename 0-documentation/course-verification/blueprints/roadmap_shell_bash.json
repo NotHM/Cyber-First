@@ -1,0 +1,22 @@
+{
+  "subject": "roadmap-shell-bash",
+  "title": "roadmap.sh Shell / Bash Complete Skills Crosswalk (shell-bash.pdf)",
+  "concepts": [
+    { "code": "SH-NAV", "external_standard": "Shell Types, POSIX Navigation & Built-in Documentation (man/info)", "unit_hint": "03", "pattern": "(?:shebang|/usr/bin/env bash|man|absolute.*relative|pwd)" },
+    { "code": "SH-PERM", "external_standard": "POSIX Octal/Symbolic Permissions (chmod/chown/umask, SUID/SGID/Sticky)", "unit_hint": "03", "pattern": "(?:chmod|chown|umask|sticky bit|SUID|hard link|symlink)" },
+    { "code": "SH-PIPE", "external_standard": "I/O Redirection (0/1/2), Pipes & Unix Text Processing (grep/awk/sed/sort/uniq)", "unit_hint": "03", "pattern": "(?:stderr|2>&1|awk|sed|sort|uniq|wc)" },
+    { "code": "SH-SCRIPT", "external_standard": "Variables, Arrays, Command Substitution, Conditionals, Loops & Functions", "unit_hint": "04", "pattern": "(?:array|local |\\[\\[|while|until|getopts)" },
+    { "code": "SH-REGEX", "external_standard": "Regular Expressions (BRE vs ERE), Quoting & Pattern Matching", "unit_hint": "04", "pattern": "(?:ERE|BRE|fullmatch|regex|word-splitting)" },
+    { "code": "SH-STRICT", "external_standard": "Strict Unofficial Mode (set -euo pipefail), Debug (bash -n/-x) & Cleanup Traps", "unit_hint": "04", "pattern": "(?:set -euo pipefail|bash -n|shellcheck|trap.*EXIT|mktemp -d)" },
+    { "code": "SH-SYSADMIN", "external_standard": "Process/Memory Monitoring (ps/top/df/du/free), Archives (tar/rsync) & Scheduling", "unit_hint": "05, 06", "pattern": "(?:SIGTERM|df -h|free -m|rsync|tar -czf|cron|crontab)" }
+  ],
+  "terms": [
+    { "term": "POSIX File Mode Bits", "pattern": "chmod|rwx" },
+    { "term": "Standard Streams & Pipes", "pattern": "stderr|pipe" },
+    { "term": "Strict Error Mode (set -euo pipefail)", "pattern": "pipefail" },
+    { "term": "Cleanup Trap Handler", "pattern": "trap" },
+    { "term": "Extended Regex (ERE)", "pattern": "ERE|regex" },
+    { "term": "Process Signals (SIGTERM/SIGKILL)", "pattern": "SIGTERM" },
+    { "term": "Cron / Timer Automation", "pattern": "cron|crontab" }
+  ]
+}

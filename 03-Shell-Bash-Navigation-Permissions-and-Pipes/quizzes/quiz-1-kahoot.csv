@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which file descriptor number represents standard error (stderr)?,0,3,2,1,20,3
+What does `chmod 750 script.sh` grant to the file's group?,r-x,rwx,---,rw-,20,1
+Which special bit makes new files in a directory inherit the directory's group?,immutable,setgid (2000),sticky (1000),setuid (4000),20,2
+Which special bit protects `/tmp` (1777) so users cannot delete each other's files?,setuid,umask,setgid,sticky bit,20,4
+Why must `sort` run BEFORE `uniq -c`?,uniq ignores numbers,sort adds line numbers,uniq requires root,uniq collapses only consecutive identical lines,30,4
+Which directory in the Linux FHS stores system configuration files?,/etc,/dev,/tmp,/bin,20,1
+What happens to a symbolic link if its target file is deleted?,Inode doubles,Link keeps file data alive,Symlink becomes broken/dangling,Kernel recreates target,30,3
+Which permission allows a user to `cd` into a directory?,Write (w),Execute (x),Sticky (t),Read (r),30,2
+What does `>>` do compared to `>`?,Appends stdout without truncating existing file,Deletes file first,Pipes to grep,Redirects stderr only,20,1
+Which tool views a huge log file page-by-page without loading everything at once?,mkdir,less,touch,cat,20,2
+Which man page section documents configuration file formats like `/etc/passwd`?,Section 1,Section 3,Section 5,Section 8,20,3
+Which modern shell syntax captures command output cleanly and nests safely?,${cmd},$(cmd),`cmd`,<(cmd),20,2
+What does `wc -l` count?,Word length,Unique users,Number of lines,Character bytes,20,3
+Which wildcard matches exactly ONE character in Bash?,{1},*,?,%,20,3

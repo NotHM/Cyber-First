@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+A routing table has `10.10.0.0/16` (AD 1) and `10.10.1.0/24` (AD 110). Which route forwards `10.10.1.50`?,Load balances both,10.10.1.0/24 (longest prefix match /24),Drops packet,10.10.0.0/16 (lowest AD),20,2
+What is the default Administrative Distance (AD) of OSPF on Cisco IOS?,20,0,1,110,20,4
+What defines a 'floating' static route?,Route with lowest AD 0,Backup static route given a higher AD than the primary dynamic/static route,Broadcast route,Route without IPv4,20,2
+Which graph algorithm does OSPFv2 run against the LSDB to find shortest cost paths?,Bellman-Ford,Dijkstra SPF,Round-Robin,RSA,20,2
+What OSPF reference bandwidth issue hits modern 1 Gbps and 10 Gbps links under defaults?,"Defaults set RefBW=100 Mbps, giving BOTH 1G and 10G links Cost=1!",OSPF blocks Area 0,10G links get cost 0,1G fails to boot,30,1
+What are the default OSPFv2 Hello and Dead timers on standard Ethernet broadcast links?,5s / 15s,60s / 180s,10s / 40s,30s / 120s,20,3
+Which OSPF command propagates a router's static default gateway (`0.0.0.0/0`) to every other OSPF router?,router-id 1.1.1.1,default-information originate,passive-interface default,no ip routing,20,2
+Why enable `passive-interface default` on OSPF routers with `no passive-interface` only on router links?,Speeds up CPU clock,Sets MTU 9000,Disables ARP,Suppresses OSPF Hellos on user LANs stopping rogue route injection,30,4
+What is the wildcard mask equivalent to subnet mask `255.255.255.0` (`/24`)?,0.0.0.0,0.0.255.255,0.0.0.255,255.0.0.0,20,3
+Why does a normal `/32` host route beat a `/24` network route even if `/32` came from OSPF (AD 110)?,More specific 32-bit prefix always wins Longest Prefix Match,Routers prefer longer cables,CEF fails,OSPF beats Static AD,30,1
+What state in `show ip ospf neighbor` confirms two point-to-point routers finished synchronizing LSDBs?,INIT,DOWN,EXSTART,FULL,20,4
+Which order decides OSPF Router-ID if `router-id` is manually configured vs Loopback0?,Lowest MAC,Random selection,Highest physical interface,Explicit `router-id` command overrides Loopback and physical IPs,20,4
+What does `ip route 0.0.0.0 0.0.0.0 198.51.100.1` configure?,Loopback host,OSPF Area 0,VLAN 1 SVI,Default route (gateway of last resort),20,4
+What IPv6 global setting MUST be activated before an IOS router installs or forwards static IPv6 routes?,standby 1 ipv6,ip routing,ipv6 unicast-routing,ipv6 nd raguard,20,3

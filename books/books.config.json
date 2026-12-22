@@ -1,0 +1,68 @@
+{
+  "series_title": "Cyber-First: Systems, Shell, Networking & Security Engineering",
+  "author": "Cyber-First Open Curriculum",
+  "license": "MIT",
+  "volumes": [
+    {
+      "volume": 1,
+      "slug": "vol-01",
+      "title": "Volume 1: Computing Hardware, Operating Systems & Shell/Bash Foundations",
+      "subtitle": "ITS/CIS 101 · CompTIA ITF+, A+ & Shell/Bash Fundamentals (Units 01–04)",
+      "cover": "books/covers/vol-1-cover.svg",
+      "units": ["01", "02", "03", "04"],
+      "chapters": [
+        "books/manuscripts/vol-01/00-front-matter.md",
+        "books/manuscripts/vol-01/ch-00-orientation.md",
+        "books/manuscripts/vol-01/ch-01-unit-01.md",
+        "books/manuscripts/vol-01/ch-02-unit-02.md",
+        "books/manuscripts/vol-01/ch-03-unit-03.md",
+        "books/manuscripts/vol-01/ch-04-unit-04.md"
+      ]
+    },
+    {
+      "volume": 2,
+      "slug": "vol-02",
+      "title": "Volume 2: Red Hat Linux Administration & CCNA Networking Foundations",
+      "subtitle": "ITS/CIS 102 · RHCSA (RH124/RH134) & Cisco CCNA Intro to Networks (Units 05–08)",
+      "cover": "books/covers/vol-2-cover.svg",
+      "units": ["05", "06", "07", "08"],
+      "chapters": [
+        "books/manuscripts/vol-02/00-front-matter.md",
+        "books/manuscripts/vol-02/ch-05-unit-05.md",
+        "books/manuscripts/vol-02/ch-06-unit-06.md",
+        "books/manuscripts/vol-02/ch-07-unit-07.md",
+        "books/manuscripts/vol-02/ch-08-unit-08.md"
+      ]
+    },
+    {
+      "volume": 3,
+      "slug": "vol-03",
+      "title": "Volume 3: Enterprise Switching, Routing, Wireless & Perimeter Security",
+      "subtitle": "ITS/CIS 202A · Cisco CCNA SRWE & ENSA Enterprise Defense (Units 09–12)",
+      "cover": "books/covers/vol-3-cover.svg",
+      "units": ["09", "10", "11", "12"],
+      "chapters": [
+        "books/manuscripts/vol-03/00-front-matter.md",
+        "books/manuscripts/vol-03/ch-09-unit-09.md",
+        "books/manuscripts/vol-03/ch-10-unit-10.md",
+        "books/manuscripts/vol-03/ch-11-unit-11.md",
+        "books/manuscripts/vol-03/ch-12-unit-12.md"
+      ]
+    },
+    {
+      "volume": 4,
+      "slug": "vol-04",
+      "title": "Volume 4: Zero Trust, SecOps Forensics, Ethical Hacking & GRC Capstone",
+      "subtitle": "ITS/CIS 202B · CompTIA Security+, EC-Council EHE & 2-Year Capstone (Units 13–16)",
+      "cover": "books/covers/vol-4-cover.svg",
+      "units": ["13", "14", "15", "16"],
+      "chapters": [
+        "books/manuscripts/vol-04/00-front-matter.md",
+        "books/manuscripts/vol-04/ch-13-unit-13.md",
+        "books/manuscripts/vol-04/ch-14-unit-14.md",
+        "books/manuscripts/vol-04/ch-15-unit-15.md",
+        "books/manuscripts/vol-04/ch-16-unit-16.md"
+      ]
+    }
+  ]
+}

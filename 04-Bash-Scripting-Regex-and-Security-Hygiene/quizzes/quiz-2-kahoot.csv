@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Why is `rm -rf $BUILD_DIR` dangerous without quotes or `${BUILD_DIR:?}`?,rm ignores -rf,Sets SUID bit,Empty or space-containing BUILD_DIR triggers disastrous deletion,Always deletes /etc,60,3
+"What does `""$@""` preserve that `$*` breaks when passing `""my log.txt"" ""audit 2.txt""`?",Runs in background,Drops spaces,Keeps each filename intact as 2 separate arguments,Combines both into 1 file,60,3
+"In `set -euo pipefail`, a script runs `false | true`. What happens?",Deletes pipe,Continues because true returned 0,Hangs forever,Exits non-zero because pipefail captures false's failure,60,4
+Which Python regex matches `CVE-2024-3094` while rejecting `CVE-24-9`?,`[A-Z]+`,`CVE-.*`,`\d+`,"`CVE-\d{4}-\d{4,7}`",60,4
+Which defect(s) appear in `#!/bin/bash\nNOW=`date`\nrm -rf $TMP`?,Only missing echo,"Missing strict mode, legacy backticks, unquoted rm var, non-env shebang",Valid production script,Missing Python import,60,2
+What happens if you run `VAR=123; echo 'hello' | read VAR; echo $VAR` in Bash?,Prints hello,Prints 123 because pipe right-hand side runs in a subshell,SyntaxError,Exits 2,60,2
+Evaluate `evaluate_password_policy('Password123!')` against modern NIST/Sec+ guidance.,"Strong because it has upper, lower, digit, symbol",Weak: matches predictable dictionary pattern 'password',Invalid length,Requires root check,60,2
+"Classify these three incidents: DB dump leaked, SHA-256 altered, DNS flood.","C, I, A","I, A, C","A, C, I","C, A, I",60,1
+"Which `trap` guarantees temporary folder `""$TMP_DIR""` cleans up even on early error exit?",trap EXIT,set +e,"rm ""$TMP_DIR"" at bottom only","trap 'rm -rf ""$TMP_DIR""' EXIT",60,4
+"In Bash, why does `[[ 10 < 2 ]]` return TRUE while `[[ 10 -lt 2 ]]` returns FALSE?",`[[` reverses signs,10 is negative,Bash math is base-8,`<` compares ASCII strings lexicographically; `-lt` compares ints,60,4
+Why prefer `source lib.sh` in unit test runners (`test_bash_lab.sh`) over `./lib.sh`?,source loads functions directly into the test shell's namespace,Required by Python,source compiles to C,./lib.sh deletes functions,60,1
+Design a strict function header validating two mandatory non-empty path args `$1` and `$2`.,echo $*,src=$1; dst=$2,"local src=""${1:?missing src}"" dst=""${2:?missing dst}""",exit 0,90,3
+Why validate Bash scripts in CI using BOTH `bash -n` and `shellcheck`?,`bash -n` verifies syntax; `shellcheck` spots quoting/logic bugs,Both do identical checks,bash -n executes tests,shellcheck compiles binaries,90,1
+Critique storing API keys inside hardcoded Bash variables committed to Git.,Use backticks,Safe with `set -e`,Harmless if file is chmod 600,Leaks secret in Git history; load tokens from env/secret vault,90,4

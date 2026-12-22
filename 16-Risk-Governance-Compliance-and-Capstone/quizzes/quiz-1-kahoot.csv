@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+What formula calculates **Single Loss Expectancy (`SLE`)**?,ALE x Years,AV / ARO,RPO + RTO,Asset Value (`AV`) x Exposure Factor (`EF`),20,4
+What formula calculates **Annualized Loss Expectancy (`ALE`)**?,SLE x Annualized Rate of Occurrence (`ARO`),AV + EF,Control Cost / 2,RTO x 12,20,1
+"Which NEW top-level function did **NIST CSF 2.0** add above Identify, Protect, Detect, Respond, Recover?",Encrypt,Govern,Hack,Inspect,20,2
+Which US federal regulation strictly protects student academic transcripts and educational records (`K-12/College`)?,HIPAA,SOX,PCI-DSS,FERPA,20,4
+"Which standard governs organizations storing, processing, or transmitting credit/debit card numbers?",ASHRAE,PCI-DSS,HIPAA,FERPA,20,2
+Within what maximum window must GDPR reportable personal-data breaches reach regulators?,30 days,72 hours,Zero notice,1 year,20,2
+Which risk response strategy buys cyber insurance or outsources payment processing to shift financial loss cleanly?,Acceptance,Transference,Avoidance,Mitigation,20,2
+How does a **SOC 2 Type II** audit demonstrate higher trust than a **SOC 2 Type I** report?,Type II skips controls,Identical scope,Type II audits continuous months of operation; Type I checks 1 day design,Type I takes 2 years,30,3
+What is a **Software Bill of Materials (`SBOM`)** used for in Supply Chain Risk Management?,Replaces firewalls,Inventories every open-source/3rd-party dependency for rapid CVE triage,Measures server rack weight,Encrypts DNS packets,30,2
+Which federal healthcare privacy statute secures Protected Health Information (`PHI`)?,SOX,FERPA,HIPAA,GDPR,20,3
+"What risk remains AFTER deploying firewall, MFA, and EDR controls cleanly?",Zero Risk,Inherent Risk,Residual Risk,SLE,20,3
+Which agreement explicitly specifies technical security rules before linking two partner corporate networks together?,Public EULA,ISA (Interconnection Security Agreement),Warranty card,NDA,20,2
+Why purge retired SSD/NVMe drives via Crypto Erase or shredding rather than simple `rm`?,Shredding speeds laptops,Formatting twice disables AES,Files auto-expire,`rm` leaves data blocks recoverable; crypto erase or shredding kills PII,30,4
+"Which CTF format challenges teams across point-scored Crypto, Forensics, Linux & Network tasks?",Single login form,Manual cable crimping only,Paper essay,Jeopardy-style CTF,20,4

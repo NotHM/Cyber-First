@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Cyber-First Volume 1 Book Cover">
+  <rect width="600" height="840" fill="#090D16"/>
+  <rect x="20" y="20" width="560" height="800" rx="16" fill="#0F172A" stroke="#10B981" stroke-width="3"/>
+  <rect x="44" y="64" width="512" height="8" rx="4" fill="#10B981"/>
+  <text x="44" y="114" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#34D399">CYBER-FIRST · VOLUME 1 · ITS/CIS 101</text>
+  <text x="44" y="182" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#F8FAFC">Computing Hardware,</text>
+  <text x="44" y="232" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#F8FAFC">Operating Systems &amp;</text>
+  <text x="44" y="282" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#10B981">Shell/Bash Foundations</text>
+  <text x="44" y="330" font-family="system-ui, sans-serif" font-size="18" fill="#94A3B8">Units 01–04 · CompTIA ITF+, A+ &amp; POSIX Shell Scripting</text>
+  <g transform="translate(150, 400)">
+    <polygon points="150,20 265,75 265,185 150,260 35,185 35,75" fill="#0B1324" stroke="#10B981" stroke-width="4"/>
+    <text x="150" y="155" text-anchor="middle" font-family="ui-monospace, monospace" font-size="46" font-weight="800" fill="#34D399">$_ #1</text>
+  </g>
+  <text x="44" y="756" font-family="ui-monospace, monospace" font-size="15" fill="#CBD5E1">Bash · Python 3 · Binary/RAID · Hypervisors · Regex</text>
+  <text x="44" y="790" font-family="system-ui, sans-serif" font-size="14" fill="#64748B">Open-Source MIT Edition · Student &amp; Teacher Builds</text>
+</svg>

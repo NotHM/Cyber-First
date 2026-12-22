@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" width="680" height="210" role="img" aria-label="Cyber-First: 2-Year Open-Source Cybersecurity, Bash, Linux, Networking and Ethical Hacking Curriculum">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#162033"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="shieldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="55%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="cyberGlow" cx="16%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tileFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#111C30" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main badge card -->
+  <rect width="680" height="210" rx="20" fill="url(#bg)"/>
+  <rect width="680" height="210" rx="20" fill="url(#cyberGlow)"/>
+
+  <!-- Subtle packet grid dots upper right -->
+  <g fill="#94A3B8" opacity="0.16">
+    <circle cx="578" cy="34" r="1.4"/><circle cx="596" cy="34" r="1.4"/><circle cx="614" cy="34" r="1.4"/><circle cx="632" cy="34" r="1.4"/><circle cx="650" cy="34" r="1.4"/>
+    <circle cx="578" cy="50" r="1.4"/><circle cx="596" cy="50" r="1.4"/><circle cx="614" cy="50" r="1.4"/><circle cx="632" cy="50" r="1.4"/><circle cx="650" cy="50" r="1.4"/>
+    <circle cx="596" cy="66" r="1.4"/><circle cx="614" cy="66" r="1.4"/><circle cx="632" cy="66" r="1.4"/><circle cx="650" cy="66" r="1.4"/>
+    <circle cx="614" cy="82" r="1.4"/><circle cx="632" cy="82" r="1.4"/><circle cx="650" cy="82" r="1.4"/>
+  </g>
+
+  <!-- Outer border -->
+  <rect x="8" y="8" width="664" height="194" rx="15" fill="none" stroke="url(#accent)" stroke-width="2.5"/>
+
+  <!-- Left shield + terminal emblem tile -->
+  <g>
+    <rect x="24" y="28" width="154" height="154" rx="16" fill="url(#tileFill)" stroke="url(#shieldStroke)" stroke-width="1.6" stroke-opacity="0.7"/>
+    <!-- Hexagonal network shield -->
+    <polygon points="101,42 150,65 150,115 101,164 52,115 52,65" fill="none" stroke="url(#shieldStroke)" stroke-width="2.2" opacity="0.85"/>
+    <polygon points="101,52 140,70 140,111 101,152 62,111 62,70" fill="#0B1324" stroke="#10B981" stroke-width="1" stroke-dasharray="4,3" opacity="0.55"/>
+
+    <!-- Terminal prompt glyph inside shield -->
+    <text x="101" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="29" font-weight="800">
+      <tspan fill="#10B981">$</tspan><tspan fill="#38BDF8">_</tspan><tspan fill="#F59E0B"> #</tspan>
+    </text>
+
+    <!-- Packet wave across bottom of tile -->
+    <path d="M 44 148 L 68 148 L 78 136 L 90 158 L 104 140 L 116 154 L 128 148 L 158 148" fill="none" stroke="url(#accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="44" cy="148" r="2.8" fill="#10B981"/>
+    <circle cx="158" cy="148" r="2.8" fill="#F59E0B"/>
+  </g>
+
+  <!-- Right typography -->
+  <text x="200" y="52" font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#10B981">OPEN SECURITY CURRICULUM · ITS/CIS 101–202</text>
+
+  <text x="200" y="103" font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-0.6" fill="#F8FAFC">Cyber-First</text>
+
+  <rect x="200" y="118" width="446" height="3.5" rx="1.75" fill="url(#accent)"/>
+
+  <text x="200" y="147" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12.5" font-weight="500" fill="#E2E8F0">Bash · Python 3 · Linux (RHCSA) · Networking (CCNA) · Sec+ &amp; EHE</text>
+
+  <text x="200" y="173" font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">2-Year CTE IT Security &amp; Dual-Enrollment — Hands-On Systems Before Hype</text>
+</svg>

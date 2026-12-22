@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Validate `15 2 * * 1-5` vs `65 2 * * *`. Which passes `validate_cron_expression` and why?,Second passes,Both pass,First passes; second fails because minute 65 > 59,Both fail,60,3
+An engineer moves `/home/dev/index.html` via `mv` to `/var/www/html` and Nginx returns 403 Forbidden. Root cause & fix?,Run `setenforce 0`,SELinux kept `user_home_t`; fix with `restorecon -Rv /var/www/html`,Reboot,chmod 777 /var/www,60,2
+"`firewall-cmd --add-port=8080/tcp` worked Friday, then vanished after Sunday reboot! Why?",NTP drifted,SELinux deleted port,Swap ran out,Omitted `--permanent` flag,60,4
+Why must you run `touch /.autorelabel` before exiting `rd.break` after resetting root's password?,Updates GRUB,Clears journald,Editing `/etc/shadow` drops its `shadow_t` SELinux context cleanly,Formats swap,60,3
+Nginx fails to bind TCP port `8443` under SELinux Enforcing even after `firewall-cmd --add-port=8443/tcp`. Next step?,chmod 777 /etc,Disable firewalld,Uninstall Nginx,semanage port -a -t http_port_t -p tcp 8443,60,4
+"In `detect_ntp_and_auth_anomalies`, rows show timestamps `100, 102, 99`. What defect triggers?",ntp_skew_detected=True,brute_force_ips,Disk failure,Zero errors,60,1
+Host dir `/srv/data` (`chmod 755`) gets Permission denied in rootless Podman. Fix?,Set `SELINUX=disabled`,Delete firewall,Run container as root,Append `:Z` (`-v /srv/data:/data:Z`) to relabel container SELinux,60,4
+A server fails to boot and drops to emergency shell after editing `/etc/fstab` with `/dev/sdb1`. Best fix?,Delete `/etc/fstab`,Disable NTP,Format disk,"Use persistent `UUID=` from `blkid` in fstab, test with `mount -a`",60,4
+"Why does `audit_selinux_and_firewall('Permissive', ..., ['443/tcp'], '443/tcp')` fail?",Wrong file context,Port 443 closed,Cron broken,Permissive logs without enforcing Mandatory Access Control containment,60,4
+What does `tar -tzf logs.tar.gz | wc -l` output?,Counts CPU cores,Compresses twice,Archive entry count without extracting files to disk,Deletes archive,60,3
+Evaluate replacing `scp` of a 50 GB backup directory with `rsync -avz --delete` over SSH.,Disables SSH encryption,Deletes source files,Copies only changed byte deltas and preserves permissions rapidly,Breaks symlinks,90,3
+Defend why disabling SELinux to 'get an app running fast' violates Defense in Depth.,Leaves kernel unprotected if an exposed web/network daemon suffers RCE,Fixes firewalld,Makes disks faster,Required by cron,90,1
+Which forensic failure occurs if a multi-server fleet ignores `chronyd` NTP synchronization?,Filesystems corrupt,"Cross-host firewall, SSH, and DB forensic timestamps won't align",RAM shrinks,Cron runs twice,90,2
+Recommend how a team should package and mount shared NFSv4 exports on RHEL clients reliably.,Use FTP,Copy manually,Use `autofs` maps with NFSv4 to mount on demand cleanly,Hard-mount NFS in fstab without `_netdev`,90,3

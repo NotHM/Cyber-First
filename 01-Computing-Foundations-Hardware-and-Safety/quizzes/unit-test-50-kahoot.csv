@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+How many bits are in one hexadecimal digit (nibble)?,8 bits,16 bits,4 bits,2 bits,20,3
+Which base-10 value equals hexadecimal 0x10?,16,256,32,10,20,1
+Which component executes arithmetic and logic instructions inside a CPU?,CMOS battery,ALU,Northbridge,NVMe controller,20,2
+Which memory module type is standard in modern laptops?,AGP,SO-DIMM,DIMM,PCIe x16,20,2
+What does UEFI stand for?,User Encrypted File Input,Universal Ethernet File Index,Unified Extensible Firmware Interface,Unified External Flash Interface,20,3
+Which storage technology uses spinning magnetic platters?,Flash ROM,HDD,NVMe,SRAM,20,2
+Which printer type fuses powdered toner onto paper using heat?,Thermal,Inkjet,Laser,Impact,20,3
+Which filesystem is Microsoft's default journaling filesystem for Windows OS drives?,ext4,FAT16,NTFS,APFS,20,3
+Which personal protective tool prevents electrostatic damage when handling motherboards?,Rubber hammer,Grounded ESD wrist strap,Magnetic screwdriver,Latex gloves only,20,2
+Which IEEE/ANSI-aligned program certifies environmentally safe e-waste recycling?,R2 / e-Stewards,RAID 10,IEEE 802.3,FAT32,20,1
+Why is RAM called volatile memory while an SSD is non-volatile?,RAM stores data slower,SSDs cannot be overwritten,RAM loses contents on power off,RAM uses magnetic platters,30,3
+Why do dual-channel RAM kits require matching DIMM slots?,Bypass UEFI setup,Prevents ESD shock,Cools the GPU,Doubles memory bus bandwidth,30,4
+How does thermal paste improve CPU stability?,Fills microscopic air gaps to heatsink,Acts as electrical glue,Lowers PSU voltage,Overclocks L1 cache,30,1
+Contrast RAID 1 mirroring and RAID 5 distributed parity.,RAID 1 mirrors 2+ disks; RAID 5 stripes parity across 3+,RAID 1 doubles storage capacity,RAID 1 requires 3+ disks,RAID 5 has zero tolerance,30,1
+Why can an interpreter run Python across OSes without recompiling C?,Interpreters require BIOS drivers,Python skips CPU execution,Interpreters encrypt RAM,Python bytecode runs inside each OS VM,30,4
+Why is exFAT preferred over NTFS for a thumb drive shared between Windows and macOS?,NTFS lacks permissions,macOS writes NTFS natively,exFAT supports >4GB files read/write on both,exFAT has RAID parity,30,3
+Why does unplugging a PC before touching internal cards not fully make a PSU safe to open?,Ethernet cables deliver 240V,CMOS battery runs fans,Large PSU capacitors retain high DC voltage,Hard drives spin forever,30,3
+What role do Plug-and-Play (PnP) device drivers play in an OS?,Encrypt all USB traffic,Replace CPU cooling,Format unallocated partitions,Translate hardware signals for OS APIs,30,4
+Why are L1 and L2 CPU caches placed on the processor die instead of motherboard slots?,Cache is non-volatile,Motherboard slots are too small,Minimizes latency to CPU execution units,RAM is faster than L1,30,3
+How do KiB (base-2) and KB (base-10) differ?,They are identical,1 KiB = 1024 B; 1 KB = 1000 B,KiB applies only to printers,1 KB = 1024 B; 1 KiB = 1000 B,30,2
+Convert decimal 198 to 8-bit binary.,11001100,11100010,11000110,10100110,60,3
+Convert binary 11110000 to hexadecimal.,0xF0,0xE0,0x0F,0xFF,60,1
+Calculate recommended PSU wattage for 400W continuous draw with 1.25x headroom.,425 W,450 W,550 W,500 W,60,4
+How much usable storage does a 4-drive x 6 TB RAID 5 array yield?,6 TB,18 TB,12 TB,24 TB,60,2
+How much usable storage does a 4-drive x 6 TB RAID 10 array yield?,12 TB,24 TB,6 TB,18 TB,60,1
+"In Python, what does `int('0xC6', 16)` return?",198,206,182,ValueError,60,1
+Which Bash arithmetic expression computes MiB from `$bytes` using integer floor division?,$(( bytes / 1048576 )),$(( bytes * 1024 )),expr $bytes % 100,$(( bytes / 1000 )),60,1
+Which filesystem should be chosen for a single 32 GB forensic dump on Windows?,FAT32,NTFS,ext2,ISO9660,60,2
+How many bytes are in 2 KiB?,"1,024","4,096","2,000","2,048",60,4
+Which ASCII decimal value corresponds to uppercase 'A'?,65,97,48,128,60,1
+A RAID 0 array of 3x 2TB drives experiences 1 failed disk. How much data survives?,4 TB,2 TB,6 TB,0 TB (total array loss),60,4
+A workstation shuts off instantly during CPU stress testing. PSU is 400W while peak draw hits 420W. Root cause?,Incorrect NTFS cluster,Missing printer driver,Bad monitor cable,Over-Current Protection trip,60,4
+A laser printer produces smudged toner that wipes off paper easily. Failing component?,Fuser assembly,Pickup roller,USB cable,Paper tray,60,1
+Why does `math.ceil(sum(watts) * 1.25)` beat `int(sum(watts) * 1.25)` for PSU sizing?,math.ceil converts W to kW,ceil removes volts,Truncating rounds down safety margin,int() fails on integers,60,3
+A technician notices a bulging laptop trackpad and sweet chemical odor. What is the hazard?,Loose hinges,Swollen Li-ion battery thermal runaway,Corrupt APFS,BIOS clock drift,60,2
+A forensic image on a 64 GB USB drive stops at 4.0 GB with 'file too large'. Diagnose.,USB port is 2.0,Drive is formatted FAT32,RAM is full,UEFI locked drive,60,2
+"Why does `calculate_raid_capacity('RAID5', 2, 4.0)` raise a ValueError?",RAID 5 requires at least 3 disks,Python bans float TB,4 TB is too small,RAID 5 needs even disks,60,1
+"A PC powers on, fans spin, no video appears, and motherboard emits 1 long 2 short beeps. First check?",GPU seating & PCIe power cable,Printer toner,Router DNS,Keyboard layout,60,1
+Which error occurs if a script passes `'1024'` without converting base when expecting hex?,1024 decimal vs 1024 hex,Binary overflow,1024 decimal vs 4132 hex,SyntaxError,60,3
+"An AWK command `$3 != ""PASS""` prints headers if the file starts with `DISK:TB:STATUS`. Fix?",Skip header via NR > 1,Switch to FAT32,Delete line 1 on disk,Use RAID 1,60,1
+Select the optimal RAID level for a 4-disk forensic database needing high write speed + redundancy.,Single HDD,RAID 5,RAID 10,RAID 0,90,3
+Defend why UEFI Secure Boot + BIOS password belongs in every corporate workstation standard.,Doubles DDR5 speed,Formats USB drives,Prevents unauthorized boot media & rootkits,Replaces PSU surge protection,90,3
+You must decommission 30 old PCs with swollen batteries and mechanical drives. Best policy?,Sell unformatted disks,"Route Li-ion to EPA recycler, wipe/shred disks, R2 recycle PCs","Trash batteries, donate raw disks",Smash disks with hammer in office,90,2
+A video lab needs external drives writable on both macOS and Windows with 25 GB files. Pick FS.,NTFS,exFAT,ext4,FAT32,90,2
+Evaluate buying a 450W bronze PSU vs 650W gold PSU for a 410W continuous workstation.,450W saves money safely,650W meets 1.25x headroom (512.5W) & better efficiency,Both fail immediately,Use two 250W PSUs,90,2
+Why should a forensic workstation keep its OS on RAID 1 while evidence caches sit on RAID 6?,RAID 1 is faster than RAM,RAID 6 cannot boot any OS,Saves ESD straps,OS survives 1 disk loss; huge evidence pool survives 2 losses,90,4
+Justify disabling legacy USB boot in UEFI on public kiosk terminals.,Increases screen brightness,Improves printer speed,Enables FAT32 >4GB,Stops walk-up live-Linux data theft,90,4
+Which metric proves a technician followed hardware safety BEFORE swapping a GPU?,Browser history,Printer test page,Signed ESD + AC discharge + PSU-sealed check,Disk defragment log,90,3
+Why store system memory limits as explicit typed constants rather than magic numbers?,Makes CPUs run warmer,Disables RAID,Bypass Python checks,Prevents unit confusion (MB vs MiB/GB) in sizing audits,90,4
+A student claims 'RAID 5 replaces backups.' Critique this statement.,"False: RAID saves uptime on disk loss, not ransomware/deletions",True if using NTFS,False only on macOS,"True, RAID 5 restores deleted files",90,1

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Cyber-First Volume 3 Book Cover">
+  <rect width="600" height="840" fill="#090D16"/>
+  <rect x="20" y="20" width="560" height="800" rx="16" fill="#0F172A" stroke="#6366F1" stroke-width="3"/>
+  <rect x="44" y="64" width="512" height="8" rx="4" fill="#6366F1"/>
+  <text x="44" y="114" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#A5B4FC">CYBER-FIRST · VOLUME 3 · ITS/CIS 202A</text>
+  <text x="44" y="182" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#F8FAFC">Enterprise Switching,</text>
+  <text x="44" y="232" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#F8FAFC">Routing, Wireless &amp;</text>
+  <text x="44" y="282" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#818CF8">Perimeter Defense</text>
+  <text x="44" y="330" font-family="system-ui, sans-serif" font-size="18" fill="#94A3B8">Units 09–12 · CCNA SRWE &amp; ENSA Enterprise Security</text>
+  <g transform="translate(150, 400)">
+    <polygon points="150,20 265,75 265,185 150,260 35,185 35,75" fill="#0B1324" stroke="#6366F1" stroke-width="4"/>
+    <text x="150" y="155" text-anchor="middle" font-family="ui-monospace, monospace" font-size="42" font-weight="800" fill="#A5B4FC">ACL|DMZ</text>
+  </g>
+  <text x="44" y="756" font-family="ui-monospace, monospace" font-size="15" fill="#CBD5E1">802.1Q · STP · WPA3 · OSPFv2 · NAT · IPsec · REST SDN</text>
+  <text x="44" y="790" font-family="system-ui, sans-serif" font-size="14" fill="#64748B">Open-Source MIT Edition · Student &amp; Teacher Builds</text>
+</svg>

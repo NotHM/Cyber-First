@@ -1,0 +1,51 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which SELinux mode actively blocks policy violations and logs AVC denials?,Enforcing,Permissive,Passive,Disabled,20,1
+Which command views current SELinux enforcement status?,getenforce,setenforce,systemctl,chmod,20,1
+Which command views SELinux security labels on files?,df -h,ls -Z,ls -i,ps -ef,20,2
+Which firewall management tool is default on modern Red Hat Enterprise Linux?,ufw,firewalld (`firewall-cmd`),ipfw,Windows Defender,20,2
+Which file configures persistent filesystem mounts at Linux boot?,/etc/hosts,/etc/fstab,/etc/exports,/etc/passwd,20,2
+Which command edits the current user's repeating cron schedule?,atq,tar -cf,crontab -e,systemctl list,20,3
+Which command displays systemd journal log entries?,dmesg only,top,syslogd,journalctl,20,4
+Which daemon synchronizes system clocks over NTP on RHEL?,autofs,chronyd,tuned,ntpd-legacy,20,2
+Which container CLI manages rootless OCI containers natively on RHEL?,podman,fdisk,VirtualBox,chronyc,20,1
+Which protocol shares Linux directories across a network for mounting?,DNS,NFS (Network File System),ICMP,SMB/HTTP,20,2
+Contrast Discretionary Access Control (`chmod`) vs Mandatory Access Control (`SELinux`).,DAC trusts file owners; MAC enforces kernel SELinux labels globally,DAC works only on Windows,Identical,MAC is weaker than chmod,30,1
+Why do SELinux `httpd_t` processes fail to read `user_home_t` files even with `chmod 644`?,HTTP blocks TCP,SELinux type enforcement blocks mismatched domain-to-file-type transitions,chmod 644 hides files,Journald deletes labels,30,2
+Contrast `tar -czf` and `tar -cJf`.,`-J` deletes originals,Both use zip,`-z` uses gzip compression; `-J` uses higher-ratio xz compression,Identical,30,3
+How do `systemd` timers improve over classic `cron`?,Cron cannot run scripts,Timers skip permissions,"Integrates journald logs, unit ordering, and `Persistent=true` runs",Timers lack schedules,30,3
+Why configure persistent `/var/log/journal` before troubleshooting intermittent crashes?,Replaces backups,Journald encrypts RAM,Saves CPU,"Volatile logs in `/run` disappear on crash/reboot, hiding root cause",30,4
+Explain why VDO (Virtual Data Optimizer) saves storage space.,"Performs inline zero-block elimination, deduplication, and compression",Formats FAT32,Stripes RAID 0,Deletes old users,30,1
+Contrast `at` and `cron` scheduling.,at repeats hourly,cron runs once,`at` runs once at a scheduled time; `cron` runs on recurring cycles,Identical,30,3
+Why use `autofs` instead of static `/etc/fstab` entries for optional user NFS home shares?,Bypasses network security,Mounts shares dynamically on use without hanging offline reboots,Increases RAM,Formats ext4,30,2
+Explain what Kickstart (`ks.cfg`) + Cockpit VM installs enable for server fleets.,Replaces Linux kernel,Manual click installs,Reproducible zero-touch hardened provisioning across dozens of hosts,Disables firewalls,30,3
+Why must `/etc/fstab` NFS mounts or non-critical volumes avoid hanging emergency boot?,Remove swap,Set chmod 777,Disable systemd,Add `nofail`/`_netdev` or use `autofs` so missing shares won't stall,30,4
+Which cron line executes `/usr/local/bin/audit.sh` every day at `03:30`?,30 3 * * *,3 30 * * *,* * 30 3 *,30 * 3 * *,60,1
+Which command opens HTTPS (`443/tcp`) permanently in `public` zone and reloads firewalld?,ufw disable,firewall-cmd --permanent --add-service=https && firewall-cmd --reload,iptables -A INPUT -j ACCEPT,setenforce 0,60,2
+Which command allows Apache (`httpd`) to initiate outbound DB network connections under SELinux?,setsebool -P httpd_can_network_connect on,chmod 777 /var/www,setenforce 0,restorecon /etc,60,1
+Which `journalctl` query shows `sshd` errors from the last 2 hours?,journalctl -u sshd -p err --since '2 hours ago',cat /var/log/journal,tail -n 1 /etc/passwd,ls -la /var/log,60,1
+"Which command lists active block devices, partitions, and mountpoints cleanly?",chronyc,free -m,uptime,lsblk -f,60,4
+Which command creates a gzipped tar archive `/tmp/etc_ssh.tgz` of `/etc/ssh`?,tar -czf /tmp/etc_ssh.tgz /etc/ssh,zip -d /etc/ssh,tar -xzf /tmp/etc_ssh.tgz,rm -rf /etc/ssh,60,1
+Which command checks current `chrony` NTP synchronization sources?,date -s 1999,ping ntp,chronyc sources -v,timedatectl off,60,3
+Which command switches a running RHEL system temporarily to `multi-user.target` (no GUI)?,systemctl enable sshd,systemctl isolate multi-user.target,reboot,startx,60,2
+"In `validate_cron_expression`, why is `*/15 * * * *` valid?",Step 15 exceeds 12,Missing month,"Runs every 15 minutes (`0, 15, 30, 45`) cleanly inside 0..59",Syntax error,60,3
+Which command enables persistent `systemd` management of a rootless container?,loginctl enable-linger $USER,chmod 4777 podman,kill -9 1,setenforce 0,60,1
+"A file copied via `cp` works in `/var/www/html`, while a file moved via `mv` gets blocked by SELinux. Why?",mv encrypts files,mv changes owner to root,`mv` retains old `user_home_t` label; `cp` inherits target dir type,cp disables SELinux,60,3
+`audit.log` shows `AVC denied {read} comm=httpd scontext=httpd_t tcontext=shadow_t`. Interpret!,Firewall blocked DNS,Disable SELinux immediately,Web server needs chmod 777,Web worker tried reading `/etc/shadow` and SELinux blocked access!,60,4
+A server boots to maintenance mode complaining `Timed out waiting for device /dev/disk/by-uuid/...`. Diagnose!,SSH key expired,Firewall blocked port 80,UUID in `/etc/fstab` doesn't match `blkid` or disk failed,Cron job crashed,60,3
+A cron job at 2 AM fails `command not found` for a custom binary working interactively. Why?,Cron forbids Bash,SELinux blocks cron,NTP drifted,"Cron uses minimal `PATH=/usr/bin:/bin`, ignoring `.bashrc`",60,4
+Why does `detect_ntp_and_auth_anomalies` flag decreasing timestamps `102 -> 99` as high risk?,Normal DST change,Disk full,Python float bug,Signals NTP failure or adversarial log timestamp manipulation,60,4
+An admin removes a service from firewalld with `--remove-service=http` WITHOUT `--permanent`. Reboot happens. Risk?,Port 80 re-opens on reboot because `--permanent` still permits it!,SSH deletes,SELinux disables,Cron stops,60,1
+Why did changing `Root` password via `rd.break` lock all normal SSH logins after reboot?,Forgot firewalld,Cron stopped,Forgot `touch /.autorelabel` leaving `/etc/shadow` mislabeled,Swap deleted,60,3
+Analyze `0 0 31 2 * /bin/backup.sh`. When will this cron job execute?,Every midnight,Never (February has no 31st day!),Every February 28,Every Sunday,60,2
+A container mounts `-v /etc:/host_etc:rw` inside an untrusted web container. Severity?,Low risk,Safe if rootless,CRITICAL: exposes host `/etc/shadow` and configs to container breakout,Safe with cron,60,3
+Why verify `firewall-cmd --list-all` after every change rather than trusting memory?,Tunes CPU,Rotates SSH keys,Clears journald,"Audits active zone, interfaces, open ports, and rich firewall rules",60,4
+"Architect a resilient, auditable RHEL web host stack from boot to container.",Disable SELinux + open firewall + run Docker as root + volatile logs,Use Telnet + cron in `/tmp`,Skip backups,"Secure Boot, chrony, persistent journald, Enforcing, firewalld, `:Z`",90,4
+Defend keeping SELinux `Enforcing` even when troubleshooting unfamiliar custom web apps.,Always set `SELINUX=disabled`,Delete audit.log,Inspect `ausearch -m AVC` and fix labels/booleans cleanly,Run web app as root,90,3
+Evaluate moving legacy cron tar scripts into `systemd` services + timers with `OnCalendar=`.,Systemd cannot run Bash,"Adds journald logging, cgroup limits, ordering, and `Persistent=true`",Cron is always newer,Timers lack permissions,90,2
+A company wants remote syslog forwarding (`rsyslog` over TLS) + `chronyd` across 200 servers. Justify.,Disables firewalls,Remote logs stop local tampering; synced NTP aligns IR timelines,Replaces SSH,Saves disk only,90,2
+Select the safest rootless backup pattern for nightly `/srv/app` syncs to a backup server.,FTP anonymous upload,Root SSH password inside crontab,World-readable NFS export,Least-priv user + restricted Ed25519 key + SSH rsync timer,90,4
+Why test emergency boot/fstab recovery in a VM sandbox BEFORE touching production storage?,Bad `fstab` or GRUB stalls servers; offline drills build confidence,Disables RAID,Saves 5 MB RAM,Auto-fixes typos,90,1
+Compare running 4 microservices in rootless Podman containers vs 1 shared root VM with `chmod 777`.,Shared root VM is safer,Containers replace kernel,777 prevents leaks,Rootless containers isolate namespaces and SELinux MCS labels,90,4
+Critique storing unencrypted swap partitions on a workstation with BitLocker/LUKS root.,Encrypted swap fails Linux,RAM never hits swap,Unencrypted swap can spill RAM keys/passwords to disk blocks,Swap stores only fonts,90,3
+Which evidence proves an RHCSA web server survived our remediation audit (`evaluate_rhcsa_remediation`)?,Volatile journal,Enforcing + only 443/tcp + persistent journald + chrony + rootless,Permissive mode,Port 23 open,90,2
+Synthesize why Unit 05 + Unit 06 prepare you directly for enterprise SecOps in Semesters 3–4.,Linux isn't used in cloud,"Linux IAM, systemd, SSH, SELinux & logs expose persistence clearly",Networking replaces OS,Only Windows matters,90,2

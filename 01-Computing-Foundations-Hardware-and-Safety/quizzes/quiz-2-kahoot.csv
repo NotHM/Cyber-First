@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Convert binary 10101101 to hexadecimal.,0x9D,0xAD,0xCD,0xB5,60,2
+Compute PSU rating for 360W draw using 1.25x headroom.,400 W,450 W,600 W,360 W,60,2
+Compute usable capacity of 5x 4 TB drives in RAID 5.,20 TB,8 TB,16 TB,12 TB,60,3
+Compute usable capacity of 4x 4 TB drives in RAID 6.,4 TB,8 TB,12 TB,16 TB,60,2
+Why does trying to copy a 6 GB ISO onto a FAT32 USB stick fail?,USB 2.0 speed limit,RAM is full,FAT32 max file size is 4 GiB,UEFI blocks ISOs,60,3
+A workstation reboots under GPU load. Draw is 480W on a 500W PSU. Diagnose.,Missing thermal paste only,Insufficient PSU headroom,Wrong NTFS cluster,Faulty keyboard,60,2
+A technician swaps RAM on carpet without grounding and the PC no longer POSTs. Cause?,SATA cable unplugged,ESD damaged CMOS silicon,RAID parity rebuilt,BIOS password reset,60,2
+Which drive array survives two simultaneous disk failures?,RAID 1 (2 disks),RAID 6,RAID 5,RAID 0,60,2
+Select the best filesystem for a Linux server hosting a 20 TB database file.,HFS+,exFAT,XFS,FAT32,90,3
+"What does `awk -F: '$3 != ""PASS"" {print $1}'` output on SMART records?",Passing disk names,Total TB capacity,Disks with non-PASS SMART status,Hex disk serials,60,3
+Evaluate RAID 10 vs RAID 5 for a high-IOPS forensic write server with 4x 4TB disks.,RAID 0 is safest,RAID 10 avoids parity write penalty,Both survive 3 losses,RAID 5 gives faster random writes,90,2
+Why must UEFI Secure Boot stay enabled on hardened endpoints?,Speeds up USB mice,Compresses NTFS,Increases PSU efficiency,Blocks unsigned bootloaders/rootkits,90,4
+A user reports a 15-second beep code on boot after adding RAM. Best next step?,Format boot drive,Reseat RAM and check QVL compatibility,Open PSU casing,Replace PSU immediately,60,2
+Which metric in `byte_summary` uses base-2 integer division `bytes / 1048576`?,KiB,KB,GiB,MiB,60,4

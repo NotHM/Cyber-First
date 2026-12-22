@@ -1,0 +1,15 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit,Correct answer
+Which mechanism neutralizes SQL Injection reliably across nearly every database language?,Hiding table names,Stripping spaces manually,Parameterized Queries (Prepared Statements),Client-side JavaScript check only,20,3
+What does `RPO (Recovery Point Objective)` measure in Disaster Recovery Planning?,Fastest CPU frequency,Maximum acceptable data loss measured in time back to last clean backup,Maximum VLAN count,Maximum budget allowed,20,2
+What are the 6 PICERL Incident Response phases in exact sequence?,"Prepare, Identify, Contain, Eradicate, Recover, Lessons Learned","Block, Ignore, Reinstall, Wipe, Hide, Audit","Contain, Prepare, Erase, Identify, Recover, Exit","Patch, Scan, Delete, Reboot, Report, Sleep",20,1
+"Under RFC 3227 Forensic Order of Volatility, which artifact MUST responders capture FIRST from a live breached server?",Printed syslog binders,Archival LTO tape backup,Physical Disk / SSD,Live volatile RAM / CPU state,20,4
+Which security platform aggregates logs centrally and correlates suspicious alerts across endpoints and firewalls?,DHCP,SIEM,NAT,VLAN,20,2
+"Under Cloud Shared Responsibility (`IaaS/SaaS`), who secures customer IAM, MFA & S3 ACLs?",Cloud Vendor Support,Browser Vendor,The Customer Organization,Local ISP Router,30,3
+Which Windows Security Event ID logs a **failed** account logon attempt?,4625,8080,4688,4624,20,1
+How does `SOAR` extend a traditional `SIEM`?,Stores hardware disks,"Automates repeatable response playbooks (isolate host, block IP, ticket)",Slows alert volume manually,Replaces TCP/IP,30,2
+"Which DRP recovery site contains powered racks, synchronized live databases, and restores service in minutes?",Warm Site,Hot Site,Cold Site,Mobile Trailer,20,2
+What is the difference between `SAST` and `DAST` in a secure CI/CD pipeline?,DAST edits Python syntax,SAST inspects static source code; DAST probes live running apps,Identical tools,Both scan printed PDFs,30,2
+Which control focuses on stopping sensitive credit-card or source-code files from exiting via email or USB?,DLP (Data Loss Prevention),DNSSEC,HSRP,PortFast,20,1
+What does computing a `SHA-256` hash immediately upon forensic evidence collection preserve?,Decrypts malware,Compresses gigabytes,Erases RAM,Proves integrity and Chain of Custody (detects any later bit alteration),30,4
+Which HTTP/AppSec flaw lets attackers trick a cloud backend API into querying internal `169.254.169.254` IAM metadata?,CSRF,SSRF (Server-Side Request Forgery),DNSSEC,ARP Spoof,20,2
+Why put an isolated **Honeypot** inside a closely monitored DMZ segment?,Accelerates Wi-Fi throughput,Fixes S3 buckets,Replaces firewalls,Attracts unauthorized probes cleanly collecting TTPs off production,30,4

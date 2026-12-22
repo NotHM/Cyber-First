@@ -1,0 +1,25 @@
+Front,Back,Bloom,Standard,Topic
+`#!/usr/bin/env bash` Advantage,Looks up `bash` on `$PATH` portably across Linux (`/bin/bash`) and macOS/BSD (`/usr/local/bin/bash`).,L2 Understand,Shell-Bash,Anatomy
+`set -e` (errexit),Aborts script immediately if an unguarded command returns a non-zero exit status.,L1 Remember,Shell-Bash,Error Handling
+`set -u` (nounset),Treats expanding an unset variable as an error instead of silently substituting empty string.,L1 Remember,Shell-Bash,Error Handling
+`set -o pipefail`,"Makes a pipeline fail if ANY stage fails, not just the rightmost command.",L2 Understand,Shell-Bash,Error Handling
+"`""$@""` vs `""$*""`","`""$@""` expands each positional argument separately preserving spaces; `""$*""` joins into one string.",L2 Understand,Shell-Bash,Arguments
+"`$#`, `$0`, `$?`, `$$`","`$#` arg count, `$0` script name, `$?` last exit code, `$$` current shell PID.",L1 Remember,Shell-Bash,Special Vars
+"`trap 'rm -rf ""$TMP""' EXIT`",Registers guaranteed cleanup code running when a script exits normally or via error/signal.,L3 Apply,Shell-Bash,Error Handling
+`bash -n script.sh` vs `bash -x`,`-n` validates syntax without running commands; `-x` prints trace of expanded commands live.,L2 Understand,Shell-Bash,Debugging
+`shellcheck` Static Analyzer,"Catches unquoted variables, SC2086 word splitting, dead code, and bashisms before runtime.",L1 Remember,Shell-Bash,Debugging
+`[[ ... ]]` vs `[ ... ]`,`[[` is a Bash keyword preventing word splitting/globbing on vars and supporting `=~` regex.,L2 Understand,Shell-Bash,Conditionals
+"File Tests `-f`, `-d`, `-e`, `-r`, `-x`","`-f` regular file, `-d` directory, `-e` exists, `-r` readable, `-x` executable.",L1 Remember,Shell-Bash,Operators
+Numeric vs String Comparison in `[[`,`-eq/-ne/-lt/-gt` compare integers; `==/!=/</>` compare strings lexicographically.,L2 Understand,Shell-Bash,Operators
+`local` Keyword Inside Functions,Scopes variables strictly to the function rather than mutating global state accidentally.,L2 Understand,Shell-Bash,Functions
+Indexed vs Associative Array,`arr=(a b)` uses integer indices; `declare -A map` (Bash 4+) uses string keys.,L2 Understand,Shell-Bash,Data Types
+Here Document `<<'EOF'` vs Here String `<<<`,"Quoted `<<'EOF'` prevents variable expansion inside multi-line blocks; `<<< ""$var""` feeds one string on stdin.",L2 Understand,Shell-Bash,Input/Output
+BRE vs ERE Regex (`grep` vs `grep -E`),"ERE enables `+`, `?`, `|`, `()` without backslash escaping required in Basic Regex.",L2 Understand,Shell-Bash,Regex
+Regex Anchors `^` and `$`,`^` anchors match start of string/line; `$` anchors end—prevents partial bypasses.,L2 Understand,Shell-Bash,Regex
+`source script.sh` vs `./script.sh`,`source` runs in the CURRENT shell (modifying its vars/cwd); `./script.sh` runs in a subshell.,L2 Understand,Shell-Bash,Execution
+`printf` vs `echo`,`printf` handles format strings deterministically without echo's inconsistent flag/escape quirks.,L2 Understand,Shell-Bash,Input/Output
+CIA Triad Pillars,"Confidentiality (privacy), Integrity (accuracy/untampered), Availability (uptime/access).",L1 Remember,CompTIA-Sec+,Security Core
+Authentication vs Authorization vs Accounting,AuthN = who you are; AuthZ = what you can access; Accounting = logs of what you did.,L2 Understand,CompTIA-ITF+,Access Control
+Password Length vs Complexity,Long passphrases (>=12-16 chars) resist brute-force better than short symbol substitutions.,L2 Understand,CompTIA-Sec+,Passwords
+MFA Factor Categories,"Something you know (PIN), something you have (FIDO2 key), something you are (biometric).",L1 Remember,CompTIA-Sec+,Authentication
+`${VAR:?missing}` Parameter Expansion,Immediately aborts with error message if VAR is unset or empty—prevents dangerous `rm -rf /`.,L3 Apply,Shell-Bash,Safety
